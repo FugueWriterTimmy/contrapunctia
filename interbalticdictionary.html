@@ -129,6 +129,8 @@ const WORDS = [
   { ib: "katis", pos: "Noun", en: "male cat (f.)", lt: "katinas", lv: "kaķis" },
   { ib: "kate", pos: "Noun", en: "female cat (f.)", lt: "katė", lv: "kaķene" },
   { ib: "vārdīnas", pos: "Noun", en: "dictionary (m.)", lt: "žodynas", lv: "vārdnīca" },
+  { ib: "knīga", pos: "Noun", en: "book (f.)", lt: "knyga", lv: "grāmata" },
+
 
 
 
@@ -149,6 +151,8 @@ const WORDS = [
   { ib: "dainuoti", pos: "Verb", en: "to sing", lt: "dainuoti", lv: "dziedāt" },
   { ib: "gīvoti", pos: "Verb", en: "to live", lt: "gyventi", lv: "dzīvot" },
   { ib: "gabti", pos: "Verb", en: "to catch", lt: "gauti", lv: "noķert" },
+  { ib: "lankīti", pos: "Verb", en: "to bend, to conjugate", lt: "lankyti", lv: "locīt" },
+
 
 
   // Adjectives & Numbers
@@ -161,7 +165,19 @@ const WORDS = [
   { ib: "vecas", pos: "Adjective", en: "old", lt: "senas", lv: "vecs" },
   { ib: "viens", pos: "Number", en: "one", lt: "vienas", lv: "viens" },
   { ib: "du", pos: "Number", en: "two", lt: "du", lv: "divi" },
-  { ib: "trīs", pos: "Number", en: "three", lt: "trys", lv: "trīs" }
+  { ib: "trīs", pos: "Number", en: "three", lt: "trys", lv: "trīs" },
+
+  // Derivational Suffixes (Affixes)
+  { ib: "-tājas / -tāja", pos: "Affix", en: "agent noun (-er, person who does; e.g. dirbtājas 'worker')", lt: "-tojas / -toja", lv: "-tājs / -tāja" },
+  { ib: "-īkla", pos: "Affix", en: "place or tool for an action (e.g. darīkla 'workshop')", lt: "-ykla", lv: "-īkla / -nīca" },
+  { ib: "-ība", pos: "Affix", en: "abstract quality or state (-ness / -ity; e.g. gerība 'goodness')", lt: "-ybė", lv: "-ība" },
+  { ib: "-umas", pos: "Affix", en: "abstract noun from adjectives (-ness; e.g. lielumas 'size')", lt: "-umas", lv: "-ums" },
+  { ib: "-imas", pos: "Affix", en: "action or process noun (-ing / -tion; e.g. dirbimas 'working')", lt: "-imas", lv: "-šana / -ums" },
+  { ib: "-ingas", pos: "Affix", en: "adjective of abundance (-ful / -y; e.g. ūdeningas 'watery')", lt: "-ingas", lv: "-īgs" },
+  { ib: "-iškas", pos: "Affix", en: "relational or manner adjective (-ish / -ly; e.g. baltiškas 'Baltic')", lt: "-iškas", lv: "-isks" },
+  { ib: "-elis / -ele", pos: "Affix", en: "diminutive suffix (small / endearing; e.g. nāmelis 'little house')", lt: "-elis / -elė", lv: "-elis / -ele" },
+  { ib: "-ietis / -iete", pos: "Affix", en: "inhabitant or member (-ian / -ite; e.g. jūrietis 'sailor/coastal person')", lt: "-ietis / -ietė", lv: "-ietis / -iete" },
+  { ib: "-auti", pos: "Affix", en: "denominative verb suffix (to act as / engage in; e.g. draugauti 'to befriend')", lt: "-auti", lv: "-aut / -ot" }
 ];
 
 const $ = id => document.getElementById(id);
