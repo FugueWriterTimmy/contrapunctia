@@ -50,7 +50,7 @@ const GENS = ['m', 'f', 'n'];
 const isVowel = ch => /[aeiouyě]/i.test(ch);
 
 function iotate(stem) {
-  return stem.replace(/t$/, 'č').replace(/c$/, 'č').replace(/d$/, 'đ');
+  return stem.replace(/t$/, 'č').replace(/c$/, 'č').replace(/s$/, 'š').replace(/d$/, 'đ');
 }
 
 function palVelar(stem) {
@@ -64,7 +64,6 @@ function conjPres(stem, cls, customRoot) {
   }
   const last = stem.slice(-1);
   if (cls === '1') {
-    // Consonant-final stem (no thematic vowel): automatic -e- with -u / -ut and k/g -> č/ž
     if (!isVowel(last)) {
       const pal = palVelar(stem);
       return [stem + 'u', pal + 'eš', pal + 'e', pal + 'emo', pal + 'ete', stem + 'ut'];
@@ -73,8 +72,8 @@ function conjPres(stem, cls, customRoot) {
     const p3 = last === 'a' ? stem + 'jut' : base + 'ut';
     return [stem + 'm', stem + 'š', stem, stem + 'mo', stem + 'te', p3];
   }
-  // Type 2 (-i-): obeys even on consonant stems
-  const base = last === 'i' ? stem.slice(0, -1) : stem;
+  // Type 2 (-i-): cuts ANY stem-final vowel (e.g. spati -> sp-) and applies -i- endings
+  const base = isVowel(last) ? stem.slice(0, -1) : stem;
   const pal = palVelar(base);
   const iot = iotate(pal);
   const p1 = iot === pal ? pal + 'ju' : iot + 'u';
@@ -88,6 +87,20 @@ function conjImp(stem, cls, customRoot) {
   let base = customRoot || (isVowel(stem.slice(-1)) ? stem.slice(0, -1) : stem);
   if (!customRoot && cls === '1' && !isVowel(stem.slice(-1))) {
     base = palVelar(base);
+  }
+  if (base.endsWith('j')) {
+    return ['—', base, '—', base + 'mo', base + 'te', '—'];
+  }
+  return ['—', base + 'i', '—', base + 'imo', base + 'ite', '—'];
+}
+
+
+function conjImp(stem, cls, customRoot) {
+  if (!customRoot && cls === '1' && stem.endsWith('a')) {
+    return ['—', stem + 'j', '—', stem + 'jmo', stem + 'jte', '—'];
+  }
+  let base = customRoot || (isVowel(stem.slice(-1)) ? stem.slice(0, -1) : stem);
+  if (!customRoot && cls === '1' && !isVowel(stem.slice(-1))) {
   }
   if (base.endsWith('j')) {
     return ['—', base, '—', base + 'mo', base + 'te', '—'];
