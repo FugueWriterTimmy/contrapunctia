@@ -86,7 +86,7 @@ const WORDS = [
   { ib: "jā", pos: "Particle", en: "yes", lt: "taip", lv: "jā" },
   { ib: "ne", pos: "Particle", en: "no / not", lt: "ne", lv: "nē / ne" },
   { ib: "un", pos: "Particle", en: "and", lt: "ir", lv: "un" },
-  { ib: "uz", pos: "Particle", en: "to / onto", lt: "už / į", lv: "uz" },
+  { ib: "uz", pos: "Particle", en: "to / onto, + ACC", lt: "už / į", lv: "uz" },
 
   // Nouns: People & Family
   { ib: "cilvēkas", pos: "Noun", en: "human / person (m.)", lt: "žmogus", lv: "cilvēks" },
@@ -111,6 +111,7 @@ const WORDS = [
   { ib: "ranka", pos: "Noun", en: "hand / arm (f.)", lt: "ranka", lv: "roka" },
   { ib: "žansis", pos: "Noun", en: "goose (f.)", lt: "žąsis", lv: "zoss" },
   { ib: "ābuolis", pos: "Noun", en: "apple (m.)", lt: "obuolys", lv: "ābols" },
+  { ib: "širdis", pos: "Noun", en: "heart (f.)", lt: "širdis", lv: "sirds" },
 
 
   // Nouns: Everyday
@@ -154,7 +155,6 @@ const WORDS = [
   { ib: "lankīti", pos: "Verb", en: "to bend, to conjugate", lt: "lankyti", lv: "locīt" },
 
 
-
   // Adjectives & Numbers
   { ib: "geras", pos: "Adjective", en: "good", lt: "geras", lv: "labs" },
   { ib: "labas", pos: "Adjective", en: "good / well (greeting)", lt: "labas", lv: "labs" },
@@ -193,14 +193,27 @@ function render() {
   const query = $('q').value.trim().toLowerCase();
   const filter = $('pos').value;
 
-  const filtered = WORDS.filter(w => {
+  // 1. Keep table empty if nothing is typed and filter is set to "all"
+  if (!query && filter === 'all') {
+    $('count').textContent = `Type to search ${WORDS.length} entries...`;
+    $('list').innerHTML = '';
+    return;
+  }
+
+  // 2. Filter and cap results at the top 20 matches
+  const matches = WORDS.filter(w => {
     const matchesPos = filter === 'all' || w.pos === filter;
     const matchesQuery = !query || [w.ib, w.en, w.lt, w.lv].some(field => field.toLowerCase().includes(query));
     return matchesPos && matchesQuery;
   });
 
-  $('count').textContent = `Showing ${filtered.length} of ${WORDS.length} entries`;
-  $('list').innerHTML = filtered.map(w => `
+  const top20 = matches.slice(0, 20);
+
+  $('count').textContent = matches.length > 20
+    ? `Showing top 20 of ${matches.length} matches`
+    : `Showing ${matches.length} match${matches.length === 1 ? '' : 'es'}`;
+
+  $('list').innerHTML = top20.map(w => `
     <tr>
       <td class="ib">${w.ib}</td>
       <td><span class="pos">${w.pos}</span></td>
