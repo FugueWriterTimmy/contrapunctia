@@ -100,7 +100,6 @@ function conjImp(stem, cls, customRoot) {
   }
   let base = customRoot || (isVowel(stem.slice(-1)) ? stem.slice(0, -1) : stem);
   if (cls === '2' || (!customRoot && cls === '1' && !isVowel(stem.slice(-1))) || (customRoot && cls === '1')) {
-    base = palVelar(base);
   }
   if (base.endsWith('j')) {
     return ['—', base, '—', base + 'mo', base + 'te', '—'];
