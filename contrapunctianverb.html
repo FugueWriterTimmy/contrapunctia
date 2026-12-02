@@ -58,10 +58,21 @@ function palVelar(stem) {
 }
 
 function conjPres(stem, cls, customRoot) {
+  const isVelar = s => /[kg]$/.test(s);
+
   if (customRoot) {
     const pal = palVelar(customRoot);
+    if (cls === '2') {
+      if (isVelar(customRoot)) {
+        return [customRoot + 'u', pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', customRoot + 'ut'];
+      }
+      const iot = iotate(pal);
+      const p1 = iot === pal ? pal + 'ju' : iot + 'u';
+      return [p1, pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', pal + 'et'];
+    }
     return [customRoot + 'u', pal + 'eš', pal + 'e', pal + 'emo', pal + 'ete', customRoot + 'ut'];
   }
+
   const last = stem.slice(-1);
   if (cls === '1') {
     if (!isVowel(last)) {
@@ -69,12 +80,15 @@ function conjPres(stem, cls, customRoot) {
       return [stem + 'u', pal + 'eš', pal + 'e', pal + 'emo', pal + 'ete', stem + 'ut'];
     }
     const base = stem.slice(0, -1);
-    const p3 = last === 'a' ? stem + 'jut' : base + 'ut';
+    const p3 = (last === 'a' || last === 'ě') ? stem + 'jut' : base + 'ut';
     return [stem + 'm', stem + 'š', stem, stem + 'mo', stem + 'te', p3];
   }
-  // Type 2 (-i-): cuts ANY stem-final vowel (e.g. spati -> sp-) and applies -i- endings
+
   const base = isVowel(last) ? stem.slice(0, -1) : stem;
   const pal = palVelar(base);
+  if (isVelar(base)) {
+    return [base + 'u', pal + 'iš', base + 'ut', pal + 'imo', pal + 'ite', pal + 'et'];
+  }
   const iot = iotate(pal);
   const p1 = iot === pal ? pal + 'ju' : iot + 'u';
   return [p1, pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', pal + 'et'];
@@ -85,22 +99,8 @@ function conjImp(stem, cls, customRoot) {
     return ['—', stem + 'j', '—', stem + 'jmo', stem + 'jte', '—'];
   }
   let base = customRoot || (isVowel(stem.slice(-1)) ? stem.slice(0, -1) : stem);
-  if (!customRoot && cls === '1' && !isVowel(stem.slice(-1))) {
+  if (cls === '2' || (!customRoot && cls === '1' && !isVowel(stem.slice(-1))) || (customRoot && cls === '1')) {
     base = palVelar(base);
-  }
-  if (base.endsWith('j')) {
-    return ['—', base, '—', base + 'mo', base + 'te', '—'];
-  }
-  return ['—', base + 'i', '—', base + 'imo', base + 'ite', '—'];
-}
-
-
-function conjImp(stem, cls, customRoot) {
-  if (!customRoot && cls === '1' && stem.endsWith('a')) {
-    return ['—', stem + 'j', '—', stem + 'jmo', stem + 'jte', '—'];
-  }
-  let base = customRoot || (isVowel(stem.slice(-1)) ? stem.slice(0, -1) : stem);
-  if (!customRoot && cls === '1' && !isVowel(stem.slice(-1))) {
   }
   if (base.endsWith('j')) {
     return ['—', base, '—', base + 'mo', base + 'te', '—'];
