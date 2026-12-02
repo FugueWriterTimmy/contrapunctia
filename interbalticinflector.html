@@ -225,7 +225,7 @@ function run() {
   }
 
   // Show irregular stem box only for primary / C+ti verbs unless dismissed
-  const showBox = vw && ((isPrimary && !ignoreOverride) || forceIrreg);
+  const showBox = vw && (forceIrreg);
   $('v-irreg-box').classList.toggle('hidden', !showBox);
 
   const customPres = $('v-pres-stem').value.trim().toLowerCase();
