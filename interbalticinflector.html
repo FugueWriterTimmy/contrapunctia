@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interbaltic Inflector</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  .tabs, .controls { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tabs button { flex: 1; padding: 10px; border: 1px solid #ccc; background: #f4f4f4; cursor: pointer; font-weight: bold; }
+  .tabs button.active { background: #2b5876; color: #fff; border-color: #2b5876; }
+  input, select { padding: 8px; font-size: 1rem; flex: 1; border: 1px solid #ccc; border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+  th { background: #eef3f7; font-size: 0.9rem; }
+  h4 { margin: 0 0 8px; color: #2b5876; }
+  b { color: #2b5876; }
+  .badge { font-size: 0.85rem; background: #eef3f7; color: #2b5876; padding: 8px 12px; border-radius: 4px; font-weight: 600; display: flex; align-items: center; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h2>Interbaltic Inflector</h2>
+<div class="tabs">
+  <button id="t-noun" class="active" onclick="setMode('noun')">Nouns</button>
+  <button id="t-adj" onclick="setMode('adj')">Adjectives</button>
+  <button id="t-verb" onclick="setMode('verb')">Verbs & Participles</button>
+</div>
+
+<div id="p-noun">
+  <div class="controls">
+    <input id="n-in" value="vīras" oninput="run()" placeholder="Noun (e.g. vīras)">
+    <select id="n-cls" onchange="run()">
+      <option value="as">Masc (-as)</option>
+      <option value="is">Masc (-is)</option>
+      <option value="a">Fem (-a)</option>
+      <option value="e">Fem (-e)</option>
+    </select>
+  </div>
+  <table id="n-out"></table>
+</div>
+
+<div id="p-adj" class="hidden">
+  <div class="controls">
+    <input id="a-in" value="geras" oninput="run()" placeholder="Adjective (e.g. geras)">
+    <select id="a-deg" onchange="run()">
+      <option value="pos">Positive (geras)</option>
+      <option value="comp">Comparative (-esn-)</option>
+      <option value="sup">Superlative (vis-...-esn-)</option>
+    </select>
+  </div>
+  <table id="a-out"></table>
+</div>
+
+<div id="p-verb" class="hidden">
+  <div class="controls">
+    <input id="v-in" value="dirbti" oninput="run()" placeholder="Verb (e.g. dirbti, darīti, runāti)">
+    <div id="v-badge" class="badge">Auto: Class I (-ā- Past)</div>
+  </div>
+  <h4>Finite Conjugation</h4>
+  <table id="v-out"></table>
+  <h4>Participles (Masc. / Fem.)</h4>
+  <table id="p-out"></table>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NOUNS = {
+  as: [['as','i'], ['a','u'], ['am','iem'], ['u','us']],
+  is: [['is','ji'], ['ja','ju'], ['im','jiem'], ['i','jus']],
+  a:  [['a','as'], ['as','u'], ['ai','ām'], ['u','as']],
+  e:  [['e','es'], ['es','ju'], ['ei','ēm'], ['i','es']]
+};
+const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative'];
+const PERSONS = [
+  ['As (1sg)', 'u', 'u', 'su', 'tumu', '—'],
+  ['Tu (2sg)', 'i', 'i', 'si', 'tumi', 'k!'],
+  ['Jis/Ji/Jie (3)', 'a', '', 's', 'tu', '—'],
+  ['Mes (1pl)', 'ame', 'me', 'sime', 'tume', 'kime!'],
+  ['Jūs (2pl)', 'ate', 'te', 'site', 'tute', 'kite!']
+];
+
+function setMode(m) {
+  ['noun', 'adj', 'verb'].forEach(x => {
+    $('p-' + x).classList.toggle('hidden', x !== m);
+    $('t-' + x).classList.toggle('active', x === m);
+  });
+}
+
+function run() {
+  // 1. Nouns
+  const nw = $('n-in').value.trim().toLowerCase(), nc = $('n-cls').value;
+  const ns = nw.endsWith(nc) ? nw.slice(0, -nc.length) : nw;
+  $('n-out').innerHTML = `<tr><th>Case</th><th>Singular</th><th>Plural</th></tr>` +
+    NOUNS[nc].map(([sg, pl], i) => `<tr><td>${CASES[i]}</td><td>${ns ? ns+'<b>'+sg+'</b>' : '—'}</td><td>${ns ? ns+'<b>'+pl+'</b>' : '—'}</td></tr>`).join('');
+
+  // 2. Adjectives
+  const aw = $('a-in').value.trim().toLowerCase(), deg = $('a-deg').value;
+  let base = aw.replace(/(as|a|s)$/, '');
+  let as = base;
+  if (base) {
+    if (deg === 'comp') as += 'esn';
+    if (deg === 'sup') as = 'vis' + as + 'esn';
+  }
+  $('a-out').innerHTML = `<tr><th>Case</th><th>Masc. Sg</th><th>Fem. Sg</th><th>Masc. Pl</th><th>Fem. Pl</th></tr>` +
+    CASES.map((c, i) => `<tr><td>${c}</td>` + [NOUNS.as[i][0], NOUNS.a[i][0], NOUNS.as[i][1], NOUNS.a[i][1]]
+      .map(end => `<td>${as ? as+'<b>'+end+'</b>' : '—'}</td>`).join('') + `</tr>`).join('');
+
+  // 3. Verbs & Participles (Auto-Detect Class)
+  const vw = $('v-in').value.trim().toLowerCase();
+  let vs = '', pv = 'ā', infStem = '';
+
+  if (vw) {
+    if (/(īti|ēti|ī|ē)$/.test(vw)) {
+      pv = 'ē';
+      vs = vw.replace(/(īti|ēti|ī|ē)$/, '');
+      infStem = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
+      $('v-badge').textContent = 'Auto: Class II (-ē- Past)';
+    } else if (/(āti|uoti|ā|uo)$/.test(vw)) {
+      pv = 'ā';
+      vs = vw.replace(/(āti|uoti|ā|uo)$/, '');
+      infStem = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
+      $('v-badge').textContent = 'Auto: Class I (-ā- Past)';
+    } else {
+      pv = 'ā';
+      vs = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
+      infStem = vs;
+      $('v-badge').textContent = 'Auto: Class I (-ā- Past)';
+    }
+  } else {
+    $('v-badge').textContent = 'Enter a verb...';
+  }
+
+  const fs = /[szšž]$/.test(infStem) ? infStem.slice(0, -1) : infStem;
+
+  $('v-out').innerHTML = `<tr><th>Person</th><th>Present</th><th>Past</th><th>Future</th><th>Conditional</th><th>Imperative</th></tr>` +
+    PERSONS.map(([p, pr, pa, fu, co, im]) => {
+      if (!vs) return `<tr><td>${p}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
+      return `<tr><td>${p}</td><td>${vs}<b>${pr}</b></td><td>${vs}<b>${pv+pa}</b></td><td>${fs}<b>${fu}</b></td><td>${infStem}<b>${co}</b></td><td>${im==='—'?'—':infStem+'<b>'+im+'</b>'}</td></tr>`;
+    }).join('');
+
+  const parts = !vs ? [
+    ['Present', '—', '—'],
+    ['Past', '—', '—'],
+    ['Future', '—', '—']
+  ] : [
+    ['Present', `${vs}<b>antas</b> / ${vs}<b>anta</b>`, `${vs}<b>amas</b> / ${vs}<b>ama</b>`],
+    ['Past', `${vs}<b>usas</b> / ${vs}<b>usa</b>`, `${infStem}<b>tas</b> / ${infStem}<b>ta</b>`],
+    ['Future', `${fs}<b>santas</b> / ${fs}<b>santa</b>`, `${fs}<b>simas</b> / ${fs}<b>sima</b>`]
+  ];
+  $('p-out').innerHTML = `<tr><th>Tense</th><th>Active Participle</th><th>Passive Participle</th></tr>` +
+    parts.map(([t, act, pas]) => `<tr><td>${t}</td><td>${act}</td><td>${pas}</td></tr>`).join('');
+}
+run();
+</script>
+</body>
+</html>
