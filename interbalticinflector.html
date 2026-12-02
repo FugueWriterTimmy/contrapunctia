@@ -30,6 +30,7 @@
   <button id="t-noun" class="active" onclick="setMode('noun')">Nouns</button>
   <button id="t-adj" onclick="setMode('adj')">Adjectives</button>
   <button id="t-verb" onclick="setMode('verb')">Verbs & Participles</button>
+  <button id="t-pron" onclick="setMode('pron')">Pronouns</button>
 </div>
 
 <div id="p-noun">
@@ -63,6 +64,7 @@
     <div id="v-badge" class="badge">Auto: Primary / C+ti Verb</div>
   </div>
 
+
   <!-- Optional Irregular Stem Override for C+ti / Primary Verbs -->
   <div id="v-irreg-box" class="irreg-box">
     <div class="irreg-header">
@@ -80,6 +82,35 @@
   <table id="p-out"></table>
 </div>
 
+<div id="p-pron" class="hidden">
+  <table>
+    <tr><th>Person</th><th>Nominative</th><th>Genitive</th><th>Dative</th><th>Accusative</th><th>Locative</th></tr>
+    <tr><td><b>1st Sg.</b> (I)</td><td>as</td><td>manas</td><td>man</td><td>mani</td><td>manī</td></tr>
+    <tr><td><b>2nd Sg.</b> (you)</td><td>tu</td><td>tavas</td><td>tav</td><td>tavi</td><td>tavī</td></tr>
+    <tr><td><b>3rd Sg. M</b> (he)</td><td>jis</td><td>ja</td><td>jam</td><td>ju</td><td>jamī</td></tr>
+    <tr><td><b>3rd Sg. F</b> (she)</td><td>ji</td><td>jas</td><td>jai</td><td>ju</td><td>jāi</td></tr>
+    <tr><td><b>1st Pl.</b> (we)</td><td>mes</td><td>mūsu</td><td>mums</td><td>mūs</td><td>mūsos</td></tr>
+    <tr><td><b>2nd Pl.</b> (you all)</td><td>jūs</td><td>jūsu</td><td>jums</td><td>jūs</td><td>jūsos</td></tr>
+    <tr><td><b>3rd Pl. M</b> (they)</td><td>jie</td><td>ju</td><td>jiem</td><td>jus</td><td>jūsos</td></tr>
+    <tr><td><b>3rd Pl. F</b> (they)</td><td>jās</td><td>ju</td><td>jām</td><td>jās</td><td>jāsos</td></tr>
+  </table>
+  <h4>Demonstratives: <i>šis / ši</i> (this) & <i>tas / ta</i> (that)</h4>
+<table>
+  <tr><th>Case</th><th>This (M / F Sg)</th><th>These (M / F Pl)</th><th>That (M / F Sg)</th><th>Those (M / F Pl)</th></tr>
+  <tr><td><b>Nominative</b></td><td>šis / ši</td><td>šie / šās</td><td>tas / ta</td><td>tie / tās</td></tr>
+  <tr><td><b>Genitive</b></td><td>ša / šas</td><td>šu / šu</td><td>ta / tas</td><td>tu / tu</td></tr>
+  <tr><td><b>Dative</b></td><td>šam / šai</td><td>šiem / šām</td><td>tam / tai</td><td>tiem / tām</td></tr>
+  <tr><td><b>Accusative</b></td><td>šu / šu</td><td>šus / šās</td><td>tu / tu</td><td>tus / tās</td></tr>
+  <tr><td><b>Locative</b></td><td>šāje</td><td>šūsos / šāsos</td><td>tāje</td><td>tūsos / tāsos</td></tr>
+</table>
+
+<h4>Interrogative & Relative: <i>kas</i> (who / what)</h4>
+<table>
+  <tr><th>Nominative</th><th>Genitive</th><th>Dative</th><th>Accusative</th><th>Locative</th></tr>
+  <tr><td>kas</td><td>ka</td><td>kam</td><td>ku</td><td>kāje</td></tr>
+</table>
+
+</div>
 <script>
 const $ = id => document.getElementById(id);
 let ignoreOverride = false;
@@ -104,7 +135,7 @@ const NOUNS = {
 const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Locative'];
 
 function setMode(m) {
-  ['noun', 'adj', 'verb'].forEach(x => {
+  ['noun', 'adj', 'verb', 'pron'].forEach(x => {
     $('p-' + x).classList.toggle('hidden', x !== m);
     $('t-' + x).classList.toggle('active', x === m);
   });
