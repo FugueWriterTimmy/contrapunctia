@@ -127,9 +127,17 @@ function ignoreIrreg() {
 
 function run() {
   // 1. Nouns
-  const nw = $('n-in').value.trim().toLowerCase(), nc = $('n-cls').value;
+  // 1. Nouns (Auto-Detect Class from Ending)
+  const nw = $('n-in').value.trim().toLowerCase();
+  if (nw.endsWith('as')) $('n-cls').value = 'as';
+  else if (nw.endsWith('is')) $('n-cls').value = 'is';
+  else if (nw.endsWith('a')) $('n-cls').value = 'a';
+  else if (nw.endsWith('e')) $('n-cls').value = 'e';
+
+  const nc = $('n-cls').value;
   const ns = nw.endsWith(nc) ? nw.slice(0, -nc.length) : nw;
   const nsp = pal(ns);
+
 
   $('n-out').innerHTML = `<tr><th>Case</th><th>Singular</th><th>Plural</th></tr>` +
     NOUNS[nc].map(([sg, pl, pSg, pPl], i) => {
@@ -203,7 +211,7 @@ function run() {
     PERSONS.map(([p, prS, prE, paS, paE, fu, co, im]) => {
       if (!vs) return `<tr><td>${p}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
       const impStem = /[kg]$/.test(infStem) ? infStem.slice(0, -1) : infStem;
-      return `<tr><td>${p}</td><td>${prS}<b>${prE}</b></td><td>${paS}<b>${pv+paE}</b></td><td>${fs}<b>${fu}</b></td><td>${infStem}<b>${co}</b></td><td>${im==='—'?'—':infStem+'<b>'+im+'</b>'}</td></tr>`;
+      return `<tr><td>${p}</td><td>${prS}<b>${prE}</b></td><td>${paS}<b>${pv+paE}</b></td><td>${fs}<b>${fu}</b></td><td>${infStem}<b>${co}</b></td><td>${im==='—'?'—':impStem+'<b>'+im+'</b>'}</td></tr>`;
     }).join('');
 
   const parts = !vs ? [
