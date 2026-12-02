@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interbaltic Dictionary</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h2 { color: #2b5876; margin-bottom: 0.5rem; }
+  .search-bar { display: flex; gap: 8px; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  input, select { padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; }
+  input { flex: 2; min-width: 200px; }
+  select { flex: 1; min-width: 140px; }
+  .diacritics { display: flex; gap: 5px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .diacritics button { padding: 4px 10px; border: 1px solid #ccc; background: #f8f9fa; border-radius: 4px; cursor: pointer; font-size: 0.95rem; }
+  .diacritics button:hover { background: #e2e8f0; }
+  .count { font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+  th { background: #eef3f7; color: #2b5876; font-size: 0.9rem; }
+  tr:hover { background: #fafbfc; }
+  .ib { font-weight: bold; color: #2b5876; font-size: 1.05rem; }
+  .pos { font-size: 0.8rem; background: #eef3f7; color: #2b5876; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .cog { color: #555; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<h2>Baltu Vārdīnas — Interbaltic Dictionary</h2>
+
+<div class="search-bar">
+  <input id="q" oninput="render()" placeholder="Search Interbaltic, English, Lithuanian, or Latvian...">
+  <select id="pos" onchange="render()">
+    <option value="all">All Parts of Speech</option>
+    <option value="Noun">Nouns</option>
+    <option value="Verb">Verbs</option>
+    <option value="Adjective">Adjectives</option>
+    <option value="Pronoun">Pronouns</option>
+    <option value="Number">Numbers</option>
+    <option value="Particle">Adverbs / Particles</option>
+  </select>
+</div>
+
+<div class="diacritics">
+  <span>Insert:</span>
+  <button onclick="addChar('ā')">ā</button>
+  <button onclick="addChar('ē')">ē</button>
+  <button onclick="addChar('ī')">ī</button>
+  <button onclick="addChar('ū')">ū</button>
+  <button onclick="addChar('č')">č</button>
+  <button onclick="addChar('š')">š</button>
+  <button onclick="addChar('ž')">ž</button>
+  <button onclick="addChar('ļ')">ļ</button>
+</div>
+
+<div id="count" class="count"></div>
+<table>
+  <thead>
+    <tr>
+      <th>Interbaltic</th>
+      <th>Type</th>
+      <th>English</th>
+      <th>Lithuanian</th>
+      <th>Latvian</th>
+    </tr>
+  </thead>
+  <tbody id="list"></tbody>
+</table>
+
+<script>
+const WORDS = [
+  // Pronouns & Core
+  { ib: "as", pos: "Pronoun", en: "I", lt: "aš", lv: "es" },
+  { ib: "tu", pos: "Pronoun", en: "you (sg.)", lt: "tu", lv: "tu" },
+  { ib: "jis", pos: "Pronoun", en: "he", lt: "jis", lv: "viņš (arch. jis)" },
+  { ib: "ji", pos: "Pronoun", en: "she", lt: "ji", lv: "viņa" },
+  { ib: "mes", pos: "Pronoun", en: "we", lt: "mes", lv: "mēs" },
+  { ib: "jūs", pos: "Pronoun", en: "you (pl.)", lt: "jūs", lv: "jūs" },
+  { ib: "jie", pos: "Pronoun", en: "they (m.)", lt: "jie", lv: "viņi" },
+  { ib: "jās", pos: "Pronoun", en: "they (f.)", lt: "jos", lv: "viņas" },
+  { ib: "kas", pos: "Pronoun", en: "who / what", lt: "kas", lv: "kas" },
+  { ib: "kur", pos: "Particle", en: "where", lt: "kur", lv: "kur" },
+  { ib: "kad", pos: "Particle", en: "when", lt: "kada", lv: "kad" },
+  { ib: "kaip", pos: "Particle", en: "how", lt: "kaip", lv: "kā" },
+  { ib: "jā", pos: "Particle", en: "yes", lt: "taip", lv: "jā" },
+  { ib: "ne", pos: "Particle", en: "no / not", lt: "ne", lv: "nē / ne" },
+  { ib: "un", pos: "Particle", en: "and", lt: "ir", lv: "un" },
+  { ib: "uz", pos: "Particle", en: "to / onto", lt: "už / į", lv: "uz" },
+
+  // Nouns: People & Family
+  { ib: "cilvēkas", pos: "Noun", en: "human / person (m.)", lt: "žmogus", lv: "cilvēks" },
+  { ib: "vīras", pos: "Noun", en: "man / husband (m.)", lt: "vyras", lv: "vīrs" },
+  { ib: "sieva", pos: "Noun", en: "woman / wife (f.)", lt: "moteris / žmona", lv: "sieva / sieviete" },
+  { ib: "māte", pos: "Noun", en: "mother (f.)", lt: "motina / mama", lv: "māte" },
+  { ib: "tēvas", pos: "Noun", en: "father (m.)", lt: "tėvas", lv: "tēvs" },
+  { ib: "brālis", pos: "Noun", en: "brother (m.)", lt: "brolis", lv: "brālis" },
+  { ib: "māsa", pos: "Noun", en: "sister (f.)", lt: "sesuo", lv: "māsa" },
+  { ib: "sūnus", pos: "Noun", en: "son (m.)", lt: "sūnus", lv: "dēls" },
+  { ib: "draugas", pos: "Noun", en: "friend (m.)", lt: "draugas", lv: "draugs" },
+
+  // Nouns: Nature & Body
+  { ib: "saule", pos: "Noun", en: "sun (f.)", lt: "saulė", lv: "saule" },
+  { ib: "mēness", pos: "Noun", en: "moon (m.)", lt: "mėnulis", lv: "mēness" },
+  { ib: "zeme", pos: "Noun", en: "earth / land (f.)", lt: "žemė", lv: "zeme" },
+  { ib: "ūdens", pos: "Noun", en: "water (m.)", lt: "vanduo", lv: "ūdens" },
+  { ib: "uguns", pos: "Noun", en: "fire (f.)", lt: "ugnis", lv: "uguns" },
+  { ib: "jūra", pos: "Noun", en: "sea (f.)", lt: "jūra", lv: "jūra" },
+  { ib: "medis", pos: "Noun", en: "tree / wood (m.)", lt: "medis", lv: "koks / mežs" },
+  { ib: "akmens", pos: "Noun", en: "stone (m.)", lt: "akmuo", lv: "akmens" },
+  { ib: "ranka", pos: "Noun", en: "hand / arm (f.)", lt: "ranka", lv: "roka" },
+  { ib: "žansis", pos: "Noun", en: "goose (f.)", lt: "žąsis", lv: "zoss" },
+
+  // Nouns: Everyday
+  { ib: "nāmas", pos: "Noun", en: "house / home (m.)", lt: "namas", lv: "nams" },
+  { ib: "maize", pos: "Noun", en: "bread (f.)", lt: "duona", lv: "maize" },
+  { ib: "piens", pos: "Noun", en: "milk (m.)", lt: "pienas", lv: "piens" },
+  { ib: "ceļš", pos: "Noun", en: "road / way (m.)", lt: "kelias", lv: "ceļš" },
+  { ib: "diena", pos: "Noun", en: "day (f.)", lt: "diena", lv: "diena" },
+  { ib: "nakts", pos: "Noun", en: "night (f.)", lt: "naktis", lv: "nakts" },
+  { ib: "rītas", pos: "Noun", en: "morning (m.)", lt: "rytas", lv: "rīts" },
+  { ib: "valoda", pos: "Noun", en: "language (f.)", lt: "kalba", lv: "valoda" },
+  { ib: "vārdas", pos: "Noun", en: "word / name (m.)", lt: "vardas", lv: "vārds" },
+
+  // Verbs
+  { ib: "būti", pos: "Verb", en: "to be", lt: "būti", lv: "būt" },
+  { ib: "turēti", pos: "Verb", en: "to have", lt: "turėti", lv: "turēt" },
+  { ib: "eiti", pos: "Verb", en: "to go", lt: "eiti", lv: "iet" },
+  { ib: "nākti", pos: "Verb", en: "to come", lt: "ateiti", lv: "nākt" },
+  { ib: "darīti", pos: "Verb", en: "to do / make", lt: "daryti", lv: "darīt" },
+  { ib: "dirbti", pos: "Verb", en: "to work", lt: "dirbti", lv: "strādāt" },
+  { ib: "redzēti", pos: "Verb", en: "to see", lt: "matyti / regėti", lv: "redzēt" },
+  { ib: "dzirdēti", pos: "Verb", en: "to hear", lt: "girdėti", lv: "dzirdēt" },
+  { ib: "runāti", pos: "Verb", en: "to speak", lt: "kalbėti", lv: "runāt" },
+  { ib: "zināti", pos: "Verb", en: "to know", lt: "žinoti", lv: "zināt" },
+  { ib: "mīlēti", pos: "Verb", en: "to love", lt: "mylėti", lv: "mīlēt" },
+  { ib: "gerti", pos: "Verb", en: "to drink", lt: "gerti", lv: "dzert" },
+  { ib: "duoti", pos: "Verb", en: "to give", lt: "duoti", lv: "dot" },
+  { ib: "dainuoti", pos: "Verb", en: "to sing", lt: "dainuoti", lv: "dziedāt" },
+  { ib: "dzīvoti", pos: "Verb", en: "to live", lt: "gyventi", lv: "dzīvot" },
+
+  // Adjectives & Numbers
+  { ib: "geras", pos: "Adjective", en: "good", lt: "geras", lv: "labs" },
+  { ib: "labas", pos: "Adjective", en: "good / well (greeting)", lt: "labas", lv: "labs" },
+  { ib: "sliktas", pos: "Adjective", en: "bad", lt: "blogas", lv: "slikts" },
+  { ib: "liels", pos: "Adjective", en: "big / large", lt: "didelis", lv: "liels" },
+  { ib: "mazas", pos: "Adjective", en: "small", lt: "mažas", lv: "mazs" },
+  { ib: "jaunas", pos: "Adjective", en: "new / young", lt: "jaunas", lv: "jauns" },
+  { ib: "vecas", pos: "Adjective", en: "old", lt: "senas", lv: "vecs" },
+  { ib: "viens", pos: "Number", en: "one", lt: "vienas", lv: "viens" },
+  { ib: "du", pos: "Number", en: "two", lt: "du", lv: "divi" },
+  { ib: "trīs", pos: "Number", en: "three", lt: "trys", lv: "trīs" }
+];
+
+const $ = id => document.getElementById(id);
+
+function addChar(ch) {
+  const input = $('q');
+  input.value += ch;
+  input.focus();
+  render();
+}
+
+function render() {
+  const query = $('q').value.trim().toLowerCase();
+  const filter = $('pos').value;
+
+  const filtered = WORDS.filter(w => {
+    const matchesPos = filter === 'all' || w.pos === filter;
+    const matchesQuery = !query || [w.ib, w.en, w.lt, w.lv].some(field => field.toLowerCase().includes(query));
+    return matchesPos && matchesQuery;
+  });
+
+  $('count').textContent = `Showing ${filtered.length} of ${WORDS.length} entries`;
+  $('list').innerHTML = filtered.map(w => `
+    <tr>
+      <td class="ib">${w.ib}</td>
+      <td><span class="pos">${w.pos}</span></td>
+      <td>${w.en}</td>
+      <td class="cog">${w.lt}</td>
+      <td class="cog">${w.lv}</td>
+    </tr>
+  `).join('');
+}
+
+render();
+</script>
+</body>
+</html>
