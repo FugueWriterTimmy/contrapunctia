@@ -62,6 +62,7 @@
   <div class="controls">
     <input id="v-in" oninput="onVerbInput()" placeholder="Verb (e.g. dirbti, eiti, duoti, mīlēti)">
     <div id="v-badge" class="badge">Auto: Primary / C+ti Verb</div>
+    <button class="btn-sm" onclick="toggleIrreg()">Irregular Stems</button>
   </div>
 
 
@@ -141,8 +142,17 @@ function setMode(m) {
   });
 }
 
+let forceIrreg = false;
+
+function toggleIrreg() {
+  forceIrreg = !forceIrreg;
+  ignoreOverride = !forceIrreg;
+  run();
+}
+
 function onVerbInput() {
   ignoreOverride = false;
+  forceIrreg = false;
   $('v-pres-stem').value = '';
   $('v-past-stem').value = '';
   run();
@@ -150,11 +160,12 @@ function onVerbInput() {
 
 function ignoreIrreg() {
   ignoreOverride = true;
+  forceIrreg = false;
   $('v-pres-stem').value = '';
   $('v-past-stem').value = '';
-  $('v-irreg-box').classList.add('hidden');
   run();
 }
+
 
 function run() {
   // 1. Nouns
@@ -214,14 +225,15 @@ function run() {
   }
 
   // Show irregular stem box only for primary / C+ti verbs unless dismissed
-  $('v-irreg-box').classList.toggle('hidden', !vw || !isPrimary || ignoreOverride);
+  const showBox = vw && ((isPrimary && !ignoreOverride) || forceIrreg);
+  $('v-irreg-box').classList.toggle('hidden', !showBox);
 
-  // Apply custom irregular stems if entered
   const customPres = $('v-pres-stem').value.trim().toLowerCase();
   const customPast = $('v-past-stem').value.trim().toLowerCase();
 
-  const presStem = (isPrimary && customPres) ? customPres : vs;
-  const pastStem = (isPrimary && customPast) ? customPast : vs;
+  const presStem = customPres || vs;
+  const pastStem = customPast || vs;
+
 
   const presStemPal = isClass2 ? pal(presStem) : presStem;
   const pastStemPal = isClass2 ? pal(pastStem) : pastStem;
