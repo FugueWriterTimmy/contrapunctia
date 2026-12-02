@@ -67,6 +67,14 @@ function conjPres(stem, cls, customRoot) {
   return [p1, base + 'iš', base + 'i', base + 'imo', base + 'ite', base + 'et'];
 }
 
+function conjImp(stem, cls, customRoot) {
+  if (!customRoot && cls === '1' && stem.endsWith('a')) {
+    return ['—', stem + 'j', '—', stem + 'jmo', stem + 'jte', '—'];
+  }
+  const base = customRoot || (/[aei]$/.test(stem) ? stem.slice(0, -1) : stem);
+  return ['—', base + 'i', '—', base + 'imo', base + 'ite', '—'];
+}
+
 function conjLByGen(stem, gen) {
   const sgV = gen === 'f' ? 'a' : gen === 'n' ? 'o' : 'e';
   const plV = gen === 'm' ? 'i' : 'y';
@@ -82,14 +90,16 @@ function conjLByGen(stem, gen) {
 function buildAspect(inf, cls, customPres, isPf) {
   if (!inf) return null;
   const stem = inf.endsWith('ti') ? inf.slice(0, -2) : inf;
-  const pres = conjPres(stem, cls, customPres.trim());
+  const custom = customPres.trim();
+  const pres = conjPres(stem, cls, custom);
   const byGen = { m: conjLByGen(stem, 'm'), f: conjLByGen(stem, 'f'), n: conjLByGen(stem, 'n') };
 
   return {
     simple: {
       'Present': isPf ? ['—', '—', '—', '—', '—', '—'] : pres,
       'Future': isPf ? pres : ['ču', 'češ', 'če', 'čemo', 'čete', 'čut'].map(e => stem + e),
-      'Aorist': AOR.map(e => stem + e)
+      'Aorist': AOR.map(e => stem + e),
+      'Imperative': conjImp(stem, cls, custom)
     },
     gendered: {
       'Perfect': GENS.map(g => byGen[g].perf),
