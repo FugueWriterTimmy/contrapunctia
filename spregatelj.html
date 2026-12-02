@@ -59,16 +59,19 @@ function palVelar(stem) {
 
 function conjPres(stem, cls, customRoot) {
   const isVelar = s => /[kg]$/.test(s);
+  const type2P1 = s => {
+    const iot = iotate(s);
+    if (iot !== s || /[čžšđj]$/.test(iot)) return iot + 'u';
+    return iot + 'ju';
+  };
 
   if (customRoot) {
     const pal = palVelar(customRoot);
     if (cls === '2') {
       if (isVelar(customRoot)) {
-        return [customRoot + 'u', pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', customRoot + 'ut'];
+        return [customRoot + 'u', pal + 'iš', customRoot + 'ut', pal + 'imo', pal + 'ite', pal + 'et'];
       }
-      const iot = iotate(pal);
-      const p1 = iot === pal ? pal + 'ju' : iot + 'u';
-      return [p1, pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', pal + 'et'];
+      return [type2P1(pal), pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', pal + 'et'];
     }
     return [customRoot + 'u', pal + 'eš', pal + 'e', pal + 'emo', pal + 'ete', customRoot + 'ut'];
   }
@@ -80,7 +83,7 @@ function conjPres(stem, cls, customRoot) {
       return [stem + 'u', pal + 'eš', pal + 'e', pal + 'emo', pal + 'ete', stem + 'ut'];
     }
     const base = stem.slice(0, -1);
-    const p3 = (last === 'a' || last === 'ě') ? stem + 'jut' : base + 'ut';
+    const p3 = last === 'a' ? stem + 'jut' : base + 'ut';
     return [stem + 'm', stem + 'š', stem, stem + 'mo', stem + 'te', p3];
   }
 
@@ -89,9 +92,7 @@ function conjPres(stem, cls, customRoot) {
   if (isVelar(base)) {
     return [base + 'u', pal + 'iš', base + 'ut', pal + 'imo', pal + 'ite', pal + 'et'];
   }
-  const iot = iotate(pal);
-  const p1 = iot === pal ? pal + 'ju' : iot + 'u';
-  return [p1, pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', pal + 'et'];
+  return [type2P1(pal), pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', pal + 'et'];
 }
 
 function conjImp(stem, cls, customRoot) {
