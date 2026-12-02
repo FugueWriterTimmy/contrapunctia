@@ -50,7 +50,7 @@ const GENS = ['m', 'f', 'n'];
 const isVowel = ch => /[aeiouyě]/i.test(ch);
 
 function iotate(stem) {
-  return stem.replace(/t$/, 'č').replace(/c$/, 'č').replace(/s$/, 'š').replace(/d$/, 'đ');
+  return stem.replace(/t$/, 'č').replace(/c$/, 'č').replace(/s$/, 'š').replace(/d$/, 'đ').replace(/sč$/, 'šč');
 }
 
 function palVelar(stem) {
