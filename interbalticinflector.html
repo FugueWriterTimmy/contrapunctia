@@ -4,11 +4,16 @@
 <meta charset="UTF-8">
 <title>Interbaltic Inflector</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; color: #222; }
   .tabs, .controls { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
   .tabs button { flex: 1; padding: 10px; border: 1px solid #ccc; background: #f4f4f4; cursor: pointer; font-weight: bold; }
   .tabs button.active { background: #2b5876; color: #fff; border-color: #2b5876; }
   input, select { padding: 8px; font-size: 1rem; flex: 1; border: 1px solid #ccc; border-radius: 4px; }
+  .irreg-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 1rem; }
+  .irreg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.9rem; color: #334155; }
+  .irreg-fields { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm { padding: 5px 10px; font-size: 0.85rem; border: 1px solid #94a3b8; background: #fff; border-radius: 4px; cursor: pointer; font-weight: 600; color: #334155; }
+  .btn-sm:hover { background: #e2e8f0; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
   th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
   th { background: #eef3f7; font-size: 0.9rem; }
@@ -32,9 +37,9 @@
     <input id="n-in" value="brālis" oninput="run()" placeholder="Noun (e.g. vīras, brālis, medis, zeme)">
     <select id="n-cls" onchange="run()">
       <option value="as">Masc (-as)</option>
-      <option value="is" selected>Masc (-is)</option>
+      <option value="is" selected>Masc (-is) [Palatalizing]</option>
       <option value="a">Fem (-a)</option>
-      <option value="e">Fem (-e)</option>
+      <option value="e">Fem (-e) [Gen.Pl Palatalizing]</option>
     </select>
   </div>
   <table id="n-out"></table>
@@ -54,9 +59,21 @@
 
 <div id="p-verb" class="hidden">
   <div class="controls">
-    <input id="v-in" value="mīlēti" oninput="run()" placeholder="Verb (e.g. dirbti, mīlēti, redzēti)">
-    <div id="v-badge" class="badge">Auto: Class II (-ē- Past / -i- Pres)</div>
+    <input id="v-in" value="eiti" oninput="onVerbInput()" placeholder="Verb (e.g. dirbti, eiti, duoti, mīlēti)">
+    <div id="v-badge" class="badge">Auto: Primary / C+ti Verb</div>
   </div>
+
+  <!-- Optional Irregular Stem Override for C+ti / Primary Verbs -->
+  <div id="v-irreg-box" class="irreg-box">
+    <div class="irreg-header">
+      <span><strong>Primary Verb Stem Variation</strong> (optional — leave blank if regular)</span>
+    </div>
+    <div class="irreg-fields">
+      <input id="v-pres-stem" oninput="run()" placeholder="Irregular Present stem (e.g. ein)">
+      <input id="v-past-stem" oninput="run()" placeholder="Irregular Past stem (e.g. ēj)">
+    </div>
+  </div>
+
   <h4>Finite Conjugation</h4>
   <table id="v-out"></table>
   <h4>Participles (Masc. / Fem.)</h4>
@@ -65,8 +82,8 @@
 
 <script>
 const $ = id => document.getElementById(id);
+let ignoreOverride = false;
 
-// Latvian-style Iotation / Palatalization (Stem + j)
 function pal(stem) {
   if (!stem) return '';
   if (stem.endsWith('dz')) return stem.slice(0, -2) + 'ž';
@@ -74,13 +91,13 @@ function pal(stem) {
   const map = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž' };
   const last = stem.slice(-1);
   if (map[last]) return stem.slice(0, -1) + map[last];
-  if (/[šžčļņķģj]$/.test(last)) return stem; // Already palatalized
-  return stem + 'j'; // Labials/r (b, p, m, v, r -> bj, pj, mj, vj, rj)
+  if (/[šžčļņķģj]$/.test(last)) return stem;
+  return stem + 'j';
 }
 
 const NOUNS = {
   as: [['as','i',0,0], ['a','u',0,0], ['am','iem',0,0], ['u','us',0,0]],
-  is: [['is','i',0,1], ['a','u',1,1], ['im','iem',0,1], ['i','us',0,1]], // 1 = palatalize stem
+  is: [['is','i',0,1], ['a','u',1,1], ['im','iem',0,1], ['i','us',0,1]],
   a:  [['a','as',0,0], ['as','u',0,0], ['ai','ām',0,0], ['u','as',0,0]],
   e:  [['e','es',0,0], ['es','u',0,1], ['ei','ēm',0,0], ['i','es',0,0]]
 };
@@ -91,6 +108,21 @@ function setMode(m) {
     $('p-' + x).classList.toggle('hidden', x !== m);
     $('t-' + x).classList.toggle('active', x === m);
   });
+}
+
+function onVerbInput() {
+  ignoreOverride = false;
+  $('v-pres-stem').value = '';
+  $('v-past-stem').value = '';
+  run();
+}
+
+function ignoreIrreg() {
+  ignoreOverride = true;
+  $('v-pres-stem').value = '';
+  $('v-past-stem').value = '';
+  $('v-irreg-box').classList.add('hidden');
+  run();
 }
 
 function run() {
@@ -120,7 +152,7 @@ function run() {
 
   // 3. Verbs & Participles
   const vw = $('v-in').value.trim().toLowerCase();
-  let vs = '', isClass2 = false, infStem = '';
+  let vs = '', isClass2 = false, infStem = '', isPrimary = false;
 
   if (vw) {
     if (/(īti|ēti|ī|ē)$/.test(vw)) {
@@ -133,25 +165,38 @@ function run() {
       infStem = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
       $('v-badge').textContent = 'Auto: Class I (-ā- Past / -a- Pres)';
     } else {
+      isPrimary = true;
       vs = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
       infStem = vs;
-      $('v-badge').textContent = 'Auto: Class I (-ā- Past / -a- Pres)';
+      $('v-badge').textContent = 'Auto: Primary / C+ti Verb';
     }
   } else {
     $('v-badge').textContent = 'Enter a verb...';
   }
 
-  const vsp = isClass2 ? pal(vs) : vs; // Class II verbs palatalize before -u (1sg Pres) and -ē- (all Past)
+  // Show irregular stem box only for primary / C+ti verbs unless dismissed
+  $('v-irreg-box').classList.toggle('hidden', !vw || !isPrimary || ignoreOverride);
+
+  // Apply custom irregular stems if entered
+  const customPres = $('v-pres-stem').value.trim().toLowerCase();
+  const customPast = $('v-past-stem').value.trim().toLowerCase();
+
+  const presStem = (isPrimary && customPres) ? customPres : vs;
+  const pastStem = (isPrimary && customPast) ? customPast : vs;
+
+  const presStemPal = isClass2 ? pal(presStem) : presStem;
+  const pastStemPal = isClass2 ? pal(pastStem) : pastStem;
+
   const pv = isClass2 ? 'ē' : 'ā';
   const tv = isClass2 ? 'i' : 'a';
   const fs = /[szšž]$/.test(infStem) ? infStem.slice(0, -1) : infStem;
 
   const PERSONS = [
-    ['As (1sg)', vsp, 'u', vsp, 'u', 'su', 'tumu', '—'],
-    ['Tu (2sg)', vs, 'i', vsp, 'i', 'si', 'tumi', 'k!'],
-    ['Jis/Ji/Jie (3)', vs, tv, vsp, '', 's', 'tu', '—'],
-    ['Mes (1pl)', vs, tv + 'me', vsp, 'me', 'sime', 'tume', 'kime!'],
-    ['Jūs (2pl)', vs, tv + 'te', vsp, 'te', 'site', 'tute', 'kite!']
+    ['As (1sg)', presStemPal, 'u', pastStemPal, 'u', 'su', 'tumu', '—'],
+    ['Tu (2sg)', presStem, 'i', pastStemPal, 'i', 'si', 'tumi', 'k!'],
+    ['Jis/Ji/Jie (3)', presStem, tv, pastStemPal, '', 's', 'tu', '—'],
+    ['Mes (1pl)', presStem, tv + 'me', pastStemPal, 'me', 'sime', 'tume', 'kime!'],
+    ['Jūs (2pl)', presStem, tv + 'te', pastStemPal, 'te', 'site', 'tute', 'kite!']
   ];
 
   $('v-out').innerHTML = `<tr><th>Person</th><th>Present</th><th>Past</th><th>Future</th><th>Conditional</th><th>Imperative</th></tr>` +
@@ -165,8 +210,8 @@ function run() {
     ['Past', '—', '—'],
     ['Future', '—', '—']
   ] : [
-    ['Present', `${vs}<b>${tv}ntas</b> / ${vs}<b>${tv}nta</b>`, `${vs}<b>${tv}mas</b> / ${vs}<b>${tv}ma</b>`],
-    ['Past', `${vs}<b>usas</b> / ${vs}<b>usa</b>`, `${infStem}<b>tas</b> / ${infStem}<b>ta</b>`],
+    ['Present', `${presStem}<b>${tv}ntas</b> / ${presStem}<b>${tv}nta</b>`, `${presStem}<b>${tv}mas</b> / ${presStem}<b>${tv}ma</b>`],
+    ['Past', `${pastStem}<b>usas</b> / ${pastStem}<b>usa</b>`, `${infStem}<b>tas</b> / ${infStem}<b>ta</b>`],
     ['Future', `${fs}<b>santas</b> / ${fs}<b>santa</b>`, `${fs}<b>simas</b> / ${fs}<b>sima</b>`]
   ];
   $('p-out').innerHTML = `<tr><th>Tense</th><th>Active Participle</th><th>Passive Participle</th></tr>` +
