@@ -29,10 +29,10 @@
 
 <div id="p-noun">
   <div class="controls">
-    <input id="n-in" value="vīras" oninput="run()" placeholder="Noun (e.g. vīras)">
+    <input id="n-in" value="brālis" oninput="run()" placeholder="Noun (e.g. vīras, brālis, medis, zeme)">
     <select id="n-cls" onchange="run()">
       <option value="as">Masc (-as)</option>
-      <option value="is">Masc (-is)</option>
+      <option value="is" selected>Masc (-is)</option>
       <option value="a">Fem (-a)</option>
       <option value="e">Fem (-e)</option>
     </select>
@@ -54,8 +54,8 @@
 
 <div id="p-verb" class="hidden">
   <div class="controls">
-    <input id="v-in" value="dirbti" oninput="run()" placeholder="Verb (e.g. dirbti, darīti, runāti)">
-    <div id="v-badge" class="badge">Auto: Class I (-ā- Past)</div>
+    <input id="v-in" value="mīlēti" oninput="run()" placeholder="Verb (e.g. dirbti, mīlēti, redzēti)">
+    <div id="v-badge" class="badge">Auto: Class II (-ē- Past / -i- Pres)</div>
   </div>
   <h4>Finite Conjugation</h4>
   <table id="v-out"></table>
@@ -65,20 +65,26 @@
 
 <script>
 const $ = id => document.getElementById(id);
+
+// Latvian-style Iotation / Palatalization (Stem + j)
+function pal(stem) {
+  if (!stem) return '';
+  if (stem.endsWith('dz')) return stem.slice(0, -2) + 'ž';
+  if (stem.endsWith('c')) return stem.slice(0, -1) + 'č';
+  const map = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž' };
+  const last = stem.slice(-1);
+  if (map[last]) return stem.slice(0, -1) + map[last];
+  if (/[šžčļņķģj]$/.test(last)) return stem; // Already palatalized
+  return stem + 'j'; // Labials/r (b, p, m, v, r -> bj, pj, mj, vj, rj)
+}
+
 const NOUNS = {
-  as: [['as','i'], ['a','u'], ['am','iem'], ['u','us']],
-  is: [['is','ji'], ['ja','ju'], ['im','jiem'], ['i','jus']],
-  a:  [['a','as'], ['as','u'], ['ai','ām'], ['u','as']],
-  e:  [['e','es'], ['es','ju'], ['ei','ēm'], ['i','es']]
+  as: [['as','i',0,0], ['a','u',0,0], ['am','iem',0,0], ['u','us',0,0]],
+  is: [['is','i',0,1], ['a','u',1,1], ['im','iem',0,1], ['i','us',0,1]], // 1 = palatalize stem
+  a:  [['a','as',0,0], ['as','u',0,0], ['ai','ām',0,0], ['u','as',0,0]],
+  e:  [['e','es',0,0], ['es','u',0,1], ['ei','ēm',0,0], ['i','es',0,0]]
 };
 const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative'];
-const PERSONS = [
-  ['As (1sg)', 'u', 'u', 'su', 'tumu', '—'],
-  ['Tu (2sg)', 'i', 'i', 'si', 'tumi', 'k!'],
-  ['Jis/Ji/Jie (3)', 'a', '', 's', 'tu', '—'],
-  ['Mes (1pl)', 'ame', 'me', 'sime', 'tume', 'kime!'],
-  ['Jūs (2pl)', 'ate', 'te', 'site', 'tute', 'kite!']
-];
 
 function setMode(m) {
   ['noun', 'adj', 'verb'].forEach(x => {
@@ -91,8 +97,14 @@ function run() {
   // 1. Nouns
   const nw = $('n-in').value.trim().toLowerCase(), nc = $('n-cls').value;
   const ns = nw.endsWith(nc) ? nw.slice(0, -nc.length) : nw;
+  const nsp = pal(ns);
+
   $('n-out').innerHTML = `<tr><th>Case</th><th>Singular</th><th>Plural</th></tr>` +
-    NOUNS[nc].map(([sg, pl], i) => `<tr><td>${CASES[i]}</td><td>${ns ? ns+'<b>'+sg+'</b>' : '—'}</td><td>${ns ? ns+'<b>'+pl+'</b>' : '—'}</td></tr>`).join('');
+    NOUNS[nc].map(([sg, pl, pSg, pPl], i) => {
+      const sForm = ns ? (pSg ? nsp : ns) + '<b>' + sg + '</b>' : '—';
+      const pForm = ns ? (pPl ? nsp : ns) + '<b>' + pl + '</b>' : '—';
+      return `<tr><td>${CASES[i]}</td><td>${sForm}</td><td>${pForm}</td></tr>`;
+    }).join('');
 
   // 2. Adjectives
   const aw = $('a-in').value.trim().toLowerCase(), deg = $('a-deg').value;
@@ -106,37 +118,46 @@ function run() {
     CASES.map((c, i) => `<tr><td>${c}</td>` + [NOUNS.as[i][0], NOUNS.a[i][0], NOUNS.as[i][1], NOUNS.a[i][1]]
       .map(end => `<td>${as ? as+'<b>'+end+'</b>' : '—'}</td>`).join('') + `</tr>`).join('');
 
-  // 3. Verbs & Participles (Auto-Detect Class)
+  // 3. Verbs & Participles
   const vw = $('v-in').value.trim().toLowerCase();
-  let vs = '', pv = 'ā', infStem = '';
+  let vs = '', isClass2 = false, infStem = '';
 
   if (vw) {
     if (/(īti|ēti|ī|ē)$/.test(vw)) {
-      pv = 'ē';
+      isClass2 = true;
       vs = vw.replace(/(īti|ēti|ī|ē)$/, '');
       infStem = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
-      $('v-badge').textContent = 'Auto: Class II (-ē- Past)';
+      $('v-badge').textContent = 'Auto: Class II (-ē- Past / -i- Pres + Palatalization)';
     } else if (/(āti|uoti|ā|uo)$/.test(vw)) {
-      pv = 'ā';
       vs = vw.replace(/(āti|uoti|ā|uo)$/, '');
       infStem = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
-      $('v-badge').textContent = 'Auto: Class I (-ā- Past)';
+      $('v-badge').textContent = 'Auto: Class I (-ā- Past / -a- Pres)';
     } else {
-      pv = 'ā';
       vs = vw.endsWith('ti') ? vw.slice(0, -2) : vw;
       infStem = vs;
-      $('v-badge').textContent = 'Auto: Class I (-ā- Past)';
+      $('v-badge').textContent = 'Auto: Class I (-ā- Past / -a- Pres)';
     }
   } else {
     $('v-badge').textContent = 'Enter a verb...';
   }
 
+  const vsp = isClass2 ? pal(vs) : vs; // Class II verbs palatalize before -u (1sg Pres) and -ē- (all Past)
+  const pv = isClass2 ? 'ē' : 'ā';
+  const tv = isClass2 ? 'i' : 'a';
   const fs = /[szšž]$/.test(infStem) ? infStem.slice(0, -1) : infStem;
 
+  const PERSONS = [
+    ['As (1sg)', vsp, 'u', vsp, 'u', 'su', 'tumu', '—'],
+    ['Tu (2sg)', vs, 'i', vsp, 'i', 'si', 'tumi', 'k!'],
+    ['Jis/Ji/Jie (3)', vs, tv, vsp, '', 's', 'tu', '—'],
+    ['Mes (1pl)', vs, tv + 'me', vsp, 'me', 'sime', 'tume', 'kime!'],
+    ['Jūs (2pl)', vs, tv + 'te', vsp, 'te', 'site', 'tute', 'kite!']
+  ];
+
   $('v-out').innerHTML = `<tr><th>Person</th><th>Present</th><th>Past</th><th>Future</th><th>Conditional</th><th>Imperative</th></tr>` +
-    PERSONS.map(([p, pr, pa, fu, co, im]) => {
+    PERSONS.map(([p, prS, prE, paS, paE, fu, co, im]) => {
       if (!vs) return `<tr><td>${p}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
-      return `<tr><td>${p}</td><td>${vs}<b>${pr}</b></td><td>${vs}<b>${pv+pa}</b></td><td>${fs}<b>${fu}</b></td><td>${infStem}<b>${co}</b></td><td>${im==='—'?'—':infStem+'<b>'+im+'</b>'}</td></tr>`;
+      return `<tr><td>${p}</td><td>${prS}<b>${prE}</b></td><td>${paS}<b>${pv+paE}</b></td><td>${fs}<b>${fu}</b></td><td>${infStem}<b>${co}</b></td><td>${im==='—'?'—':infStem+'<b>'+im+'</b>'}</td></tr>`;
     }).join('');
 
   const parts = !vs ? [
@@ -144,7 +165,7 @@ function run() {
     ['Past', '—', '—'],
     ['Future', '—', '—']
   ] : [
-    ['Present', `${vs}<b>antas</b> / ${vs}<b>anta</b>`, `${vs}<b>amas</b> / ${vs}<b>ama</b>`],
+    ['Present', `${vs}<b>${tv}ntas</b> / ${vs}<b>${tv}nta</b>`, `${vs}<b>${tv}mas</b> / ${vs}<b>${tv}ma</b>`],
     ['Past', `${vs}<b>usas</b> / ${vs}<b>usa</b>`, `${infStem}<b>tas</b> / ${infStem}<b>ta</b>`],
     ['Future', `${fs}<b>santas</b> / ${fs}<b>santa</b>`, `${fs}<b>simas</b> / ${fs}<b>sima</b>`]
   ];
