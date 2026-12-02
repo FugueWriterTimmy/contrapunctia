@@ -28,13 +28,13 @@
 <div class="controls">
   <div class="box">
     <h4>Imperfective Aspect</h4>
-    <label>Infinitive (-ti)<input id="impInf" value="dělati" placeholder="e.g. dělati, prositi"></label>
+    <label>Infinitive (-ti)<input id="impInf" value="dělati" placeholder="e.g. dělati, pekti, prositi"></label>
     <label>Conjugation Class<select id="impCls"><option value="1" selected>Type 1 (-a- / -e-)</option><option value="2">Type 2 (-i-)</option></select></label>
     <label>Irreg. Present Root (opt.)<input id="impPres" placeholder="Uses -e- & -u"></label>
   </div>
   <div class="box">
     <h4>Perfective Aspect</h4>
-    <label>Infinitive (-ti)<input id="pfInf" value="sdělati" placeholder="e.g. sdělati, poprositi"></label>
+    <label>Infinitive (-ti)<input id="pfInf" value="sdělati" placeholder="e.g. sdělati, ispekti, poprositi"></label>
     <label>Conjugation Class<select id="pfCls"><option value="1" selected>Type 1 (-a- / -e-)</option><option value="2">Type 2 (-i-)</option></select></label>
     <label>Irreg. Present Root (opt.)<input id="pfPres" placeholder="Uses -e- & -u"></label>
   </div>
@@ -47,31 +47,51 @@ const P = ['ja (1s)', 'ty (2s)', 'on/ona/ono (3s)', 'my (1p)', 'vy (2p)', 'oni/o
 const AOR = ['h', 'ši', 'še', 'hmo', 'ste', 'hu'];
 const PERF_END = ['m', 'š', '', 'smo', 'te', ''];
 const GENS = ['m', 'f', 'n'];
+const isVowel = ch => /[aeiouyě]/i.test(ch);
 
 function iotate(stem) {
   return stem.replace(/t$/, 'č').replace(/s$/, 'š').replace(/z$/, 'ž').replace(/d$/, 'đ');
 }
 
+function palVelar(stem) {
+  return stem.replace(/k$/, 'č').replace(/g$/, 'ž');
+}
+
 function conjPres(stem, cls, customRoot) {
   if (customRoot) {
-    return [customRoot + 'u', customRoot + 'eš', customRoot + 'e', customRoot + 'emo', customRoot + 'ete', customRoot + 'ut'];
+    const pal = palVelar(customRoot);
+    return [customRoot + 'u', pal + 'eš', pal + 'e', pal + 'emo', pal + 'ete', customRoot + 'ut'];
   }
+  const last = stem.slice(-1);
   if (cls === '1') {
-    const v = stem.slice(-1), base = stem.slice(0, -1);
-    const p3 = v === 'a' ? stem + 'jut' : base + 'ut';
+    // Consonant-final stem (no thematic vowel): automatic -e- with -u / -ut and k/g -> č/ž
+    if (!isVowel(last)) {
+      const pal = palVelar(stem);
+      return [stem + 'u', pal + 'eš', pal + 'e', pal + 'emo', pal + 'ete', stem + 'ut'];
+    }
+    const base = stem.slice(0, -1);
+    const p3 = last === 'a' ? stem + 'jut' : base + 'ut';
     return [stem + 'm', stem + 'š', stem, stem + 'mo', stem + 'te', p3];
   }
-  const base = stem.endsWith('i') ? stem.slice(0, -1) : stem;
-  const iot = iotate(base);
-  const p1 = iot === base ? base + 'ju' : iot + 'u';
-  return [p1, base + 'iš', base + 'i', base + 'imo', base + 'ite', base + 'et'];
+  // Type 2 (-i-): obeys even on consonant stems
+  const base = last === 'i' ? stem.slice(0, -1) : stem;
+  const pal = palVelar(base);
+  const iot = iotate(pal);
+  const p1 = iot === pal ? pal + 'ju' : iot + 'u';
+  return [p1, pal + 'iš', pal + 'i', pal + 'imo', pal + 'ite', pal + 'et'];
 }
 
 function conjImp(stem, cls, customRoot) {
   if (!customRoot && cls === '1' && stem.endsWith('a')) {
     return ['—', stem + 'j', '—', stem + 'jmo', stem + 'jte', '—'];
   }
-  const base = customRoot || (/[aei]$/.test(stem) ? stem.slice(0, -1) : stem);
+  let base = customRoot || (isVowel(stem.slice(-1)) ? stem.slice(0, -1) : stem);
+  if (!customRoot && cls === '1' && !isVowel(stem.slice(-1))) {
+    base = palVelar(base);
+  }
+  if (base.endsWith('j')) {
+    return ['—', base, '—', base + 'mo', base + 'te', '—'];
+  }
   return ['—', base + 'i', '—', base + 'imo', base + 'ite', '—'];
 }
 
@@ -93,12 +113,13 @@ function buildAspect(inf, cls, customPres, isPf) {
   const custom = customPres.trim();
   const pres = conjPres(stem, cls, custom);
   const byGen = { m: conjLByGen(stem, 'm'), f: conjLByGen(stem, 'f'), n: conjLByGen(stem, 'n') };
+  const aorBase = !isVowel(stem.slice(-1)) ? palVelar(stem) + 'e' : stem;
 
   return {
     simple: {
       'Present': isPf ? ['—', '—', '—', '—', '—', '—'] : pres,
       'Future': isPf ? pres : ['ču', 'češ', 'če', 'čemo', 'čete', 'čut'].map(e => stem + e),
-      'Aorist': AOR.map(e => stem + e),
+      'Aorist': AOR.map(e => aorBase + e),
       'Imperative': conjImp(stem, cls, custom)
     },
     gendered: {
@@ -109,6 +130,7 @@ function buildAspect(inf, cls, customPres, isPf) {
     }
   };
 }
+
 
 function run() {
   const imp = buildAspect(document.getElementById('impInf').value.trim(), document.getElementById('impCls').value, document.getElementById('impPres').value, false);
