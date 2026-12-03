@@ -367,7 +367,7 @@ function openInflection(word, pos, pres = '', past = '') {
   let html = '';
 
   if (pos === 'Noun') {
-    const nc = word.endsWith('as') ? 'as' : word.endsWith('is') ? 'is' : word.endsWith('a') ? 'a' : 'e';
+    const nc = word.endsWith('as') ? 'as' : word.endsWith('us') ? 'us' : word.endsWith('is') ? 'is' : word.endsWith('a') ? 'a' : 'e';
     const ns = word.endsWith(nc) ? word.slice(0, -nc.length) : word;
     const nsp = pal(ns);
     html = `<table><tr><th>Case</th><th>Singular</th><th>Plural</th></tr>` +
