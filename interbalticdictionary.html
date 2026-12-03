@@ -362,6 +362,12 @@ function pal(s) {
   return s + 'j';
 }
 
+function showPartDecl(stem, label) {
+  $('part-decl-out').innerHTML = `<h4>Declension: ${label}</h4><table><tr><th>Case</th><th>Masc. Sg</th><th>Fem. Sg</th><th>Masc. Pl</th><th>Fem. Pl</th></tr>` +
+    CASES.map((c, i) => `<tr><td>${c}</td><td>${stem}<b>${NOUNS.as[i][0]}</b></td><td>${stem}<b>${NOUNS.a[i][0]}</b></td><td>${stem}<b>${NOUNS.as[i][1]}</b></td><td>${stem}<b>${NOUNS.a[i][1]}</b></td></tr>`).join('') + `</table>`;
+}
+
+
 function openInflection(word, pos, pres = '', past = '') {
   $('modal-title').textContent = `${word} (${pos})`;
   let html = '';
@@ -417,11 +423,14 @@ function openInflection(word, pos, pres = '', past = '') {
         return `<tr><td>${p}</td><td>${prF}</td><td>${paS}<b>${pv+paE}</b></td><td>${fs}<b>${fu}</b></td><td>${infStem}<b>${co}</b></td><td>${im==='—'?'—':impS+'<b>'+im+'</b>'}</td></tr>`;
       }).join('') + `</table>`;
 
-    html += `<h4>Participles (Masc. / Fem.)</h4><table><tr><th>Tense</th><th>Active</th><th>Passive</th></tr>
-      <tr><td>Present</td><td>${presS}<b>${tv}ntas</b> / ${presS}<b>${tv}nta</b></td><td>${presS}<b>${tv}mas</b> / ${presS}<b>${tv}ma</b></td></tr>
-      <tr><td>Past</td><td>${pastS}<b>usas</b> / ${pastS}<b>usa</b></td><td>${infStem}<b>tas</b> / ${infStem}<b>ta</b></td></tr>
-      <tr><td>Future</td><td>${fs}<b>santas</b> / ${fs}<b>santa</b></td><td>${fs}<b>simas</b> / ${fs}<b>sima</b></td></tr>
-    </table>`;
+    const pBtn = (st) => `<button class="inflect-btn" onclick="showPartDecl('${st}','${st}as / ${st}a')">${st}<b>as</b> / ${st}<b>a</b> ▾</button>`;
+
+    html += `<h4>Participles (Click to decline)</h4><table><tr><th>Tense</th><th>Active</th><th>Passive</th></tr>
+      <tr><td>Present</td><td>${pBtn(presS+tv+'nt')}</td><td>${pBtn(presS+tv+'m')}</td></tr>
+      <tr><td>Past</td><td>${pBtn(pastS+'us')}</td><td>${pBtn(infStem+'t')}</td></tr>
+      <tr><td>Future</td><td>${pBtn(fs+'sant')}</td><td>${pBtn(fs+'sim')}</td></tr>
+    </table><div id="part-decl-out"></div>`;
+
   }
 
   else if (pos === 'Pronoun') {
