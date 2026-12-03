@@ -31,6 +31,28 @@ body.dark .pos, body.dark .badge, body.dark .irreg-box { background: #1e293b; co
 body.dark .tabs button, body.dark .diacritics button, body.dark .btn-sm { background: #1e252b; color: #cbd5e1; border-color: #334155; }
 body.dark .tabs button.active { background: #0284c7; color: #fff; border-color: #0284c7; }
 body.dark .cog, body.dark .count { color: #94a3b8; }
+body.dark #modal-box { background: #1e252b !important; color: #e2e8f0 !important; border: 1px solid #334155 !important; }
+body.dark #modal-title, body.dark #modal-body h4, body.dark #modal-body b { color: #7dd3fc !important; }
+body.dark #modal-body th { background: #1e293b !important; color: #7dd3fc !important; }
+body.dark #modal-body td { border-color: #334155 !important; color: #e2e8f0 !important; }
+body.dark #modal-body tr:hover { background: #263038 !important; }
+body.dark #modal-box button { background: #1e293b !important; color: #e2e8f0 !important; border: 1px solid #334155 !important; }
+.inflect-btn {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2b5876;
+  background: #eef3f7;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  vertical-align: middle;
+}
+.inflect-btn:hover { background: #2b5876; color: #fff; border-color: #2b5876; }
+body.dark .inflect-btn { background: #1e293b; color: #7dd3fc; border-color: #334155; }
+body.dark .inflect-btn:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
 
 </style>
 </head>
@@ -41,6 +63,7 @@ body.dark .cog, body.dark .count { color: #94a3b8; }
   <img src="interbaltic_flag.png" alt="Interbaltic Flag" style="height:28px; border-radius:4px; border:1px solid #cbd5e1;">
   <span>Baltu Vārdīnas — Dictionary</span>
 </h2>
+
 <div class="search-bar">
   <input id="q" oninput="render()" placeholder="Search Interbaltic, English, Lithuanian, or Latvian...">
   <select id="pos" onchange="render()">
@@ -88,6 +111,15 @@ body.dark .cog, body.dark .count { color: #94a3b8; }
   <tbody id="list"></tbody>
 </table>
 
+<div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:99; justify-content:center; align-items:center;" onclick="if(event.target===this)this.style.display='none'">
+  <div id="modal-box" style="background:#fff; color:#222; max-width:720px; width:92%; max-height:85vh; overflow-y:auto; padding:20px; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="modal-title" style="margin:0; color:#2b5876;"></h3>
+      <button onclick="$('modal').style.display='none'" style="cursor:pointer; padding:4px 10px; font-weight:bold;">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
 
 
 <script>
@@ -176,10 +208,10 @@ const WORDS = [
 
 
   // Verbs
-  { ib: "būti, es- (3 īra), buj-", pos: "Verb", en: "to be", lt: "būti", lv: "būt" },
+  { ib: "būti", pos: "Verb", pres: "es", past: "buj", en: "to be", lt: "būti", lv: "būt" },
   { ib: "turēti", pos: "Verb", en: "to have, to have to", lt: "turėti", lv: "turēt, būt spiestam" },
-  { ib: "eiti, ej-, ej-", pos: "Verb", en: "to go", lt: "eiti", lv: "iet" },
-  { ib: "nākti, -, nāc-", pos: "Verb", en: "to come (regional)", lt: "ateiti", lv: "nākt" },
+  { ib: "eiti", pos: "Verb", pres: "ej", past: "ej", en: "to go", lt: "eiti", lv: "iet" },
+  { ib: "nākti, -, nāc-", pos: "Verb", past: "nāc", en: "to come (regional)", lt: "ateiti", lv: "nākt" },
   { ib: "darīti", pos: "Verb", en: "to do / make", lt: "daryti", lv: "darīt" },
   { ib: "dirbti", pos: "Verb", en: "to work", lt: "dirbti", lv: "strādāt" },
   { ib: "regēti", pos: "Verb", en: "to see", lt: "matyti / regėti", lv: "redzēt" },
@@ -187,8 +219,8 @@ const WORDS = [
   { ib: "kalbēti", pos: "Verb", en: "to speak", lt: "kalbėti", lv: "runāt" },
   { ib: "žināti", pos: "Verb", en: "to know", lt: "žinoti", lv: "zināt" },
   { ib: "mīlēti", pos: "Verb", en: "to love", lt: "mylėti", lv: "mīlēt" },
-  { ib: "gerti, -, gēr-", pos: "Verb", en: "to drink", lt: "gerti", lv: "dzert" },
-  { ib: "duoti, duod-, dav-", pos: "Verb", en: "to give", lt: "duoti", lv: "dot" },
+  { ib: "gerti", pos: "Verb", past: "gēr", en: "to drink", lt: "gerti", lv: "dzert" },
+  { ib: "duoti", pos: "Verb", pres: "duod", past: "dav", en: "to give", lt: "duoti", lv: "dot" },
   { ib: "dainuoti", pos: "Verb", en: "to sing", lt: "dainuoti", lv: "dziedāt" },
   { ib: "gīvoti", pos: "Verb", en: "to live", lt: "gyventi", lv: "dzīvot" },
   { ib: "gabti", pos: "Verb", en: "to catch", lt: "gauti", lv: "noķert" },
@@ -197,14 +229,14 @@ const WORDS = [
   { ib: "šaukti", pos: "Verb", en: "to call", lt: "skambinti", lv: "saukt" },
   { ib: "rakšīti", pos: "Verb", en: "to write", lt: "rašyti", lv: "rakstīt" },
   { ib: "trenkti", pos: "Verb", en: "to beat/hit", lt: "trenkti", lv: "sist" },
-  { ib: "grjauti, grjauj-, grjāv-", pos: "Verb", en: "to destroy/demolish", lt: "sunaikinti", lv: "iznīcināt" },
-  { ib: "išškirti, -, išškīr-", pos: "Verb", en: "to solve", lt: "išspręsti", lv: "atrisināt" },
-  { ib: "ateiti, atej-, atej-", pos: "Verb", en: "to come", lt: "ateiti", lv: "nākt" },
+  { ib: "grjauti", pos: "Verb", pres: "grjauj", past: "grjāv", en: "to destroy/demolish", lt: "sunaikinti", lv: "iznīcināt" },
+  { ib: "išškirti", pos: "Verb", past: "išškīr", en: "to solve", lt: "išspręsti", lv: "atrisināt" },
+  { ib: "ateiti", pos: "Verb", pres: "atej", past: "atej", en: "to come", lt: "ateiti", lv: "nākt" },
   { ib: "gulēti", pos: "Verb", en: "to sleep", lt: "miegoti", lv: "gulēt" },
-  { ib: "ēsti, ēd-, ēd-", pos: "Verb", en: "to eat", lt: "valgyti", lv: "ēst" },
+  { ib: "ēsti", pos: "Verb", pres: "ēd", past: "ēd", en: "to eat", lt: "valgyti", lv: "ēst" },
   { ib: "rādīti", pos: "Verb", en: "to show", lt: "rodyti", lv: "rādīt" },
-  { ib: "pirkti, pērk-, -", pos: "Verb", en: "to buy", lt: "pirkti", lv: "pirkt" },
-  { ib: "rasti, rand-, rad-", pos: "Verb", en: "to find", lt: "rasti", lv: "atrast" },
+  { ib: "pirkti", pos: "Verb", pres: "pērk", en: "to buy", lt: "pirkti", lv: "pirkt" },
+  { ib: "rasti", pos: "Verb", pres: "rand", past: "rad", en: "to find", lt: "rasti", lv: "atrast" },
   { ib: "skaitīti", pos: "Verb", en: "to read, count", lt: "skaityti", lv: "skaitīt" },
   { ib: "stāvēti", pos: "Verb", en: "to stand, stay", lt: "stovėti", lv: "stāvēt" },
 
@@ -246,7 +278,7 @@ function addChar(ch) {
   input.value += ch;
   input.focus();
   render();
-}
+};
 
 function render() {
   const query = $('q').value.trim().toLowerCase();
@@ -272,17 +304,144 @@ function render() {
     ? `Showing top 20 of ${matches.length} matches`
     : `Showing ${matches.length} match${matches.length === 1 ? '' : 'es'}`;
 
-  $('list').innerHTML = top20.map(w => `
-    <tr>
-      <td class="ib">${w.ib}</td>
+  $('list').innerHTML = top20.map(w => {
+  const canInflect = ['Noun', 'Adjective', 'Verb', 'Pronoun'].includes(w.pos);
+ const btn = canInflect 
+  ? `<button class="inflect-btn" onclick="openInflection('${w.ib}','${w.pos}','${w.pres||''}','${w.past||''}')" title="Show inflection">▾</button>` 
+  : '';
+    return `<tr>
+      <td class="ib">${w.ib}${btn}</td>
       <td><span class="pos">${w.pos}</span></td>
       <td>${w.en}</td>
       <td class="cog">${w.lt}</td>
       <td class="cog">${w.lv}</td>
-    </tr>
-  `).join('');
+    </tr>`;
+  }).join('');
+
+  function pal(s) {
+  if (!s) return '';
+  if (s.endsWith('dz')) return s.slice(0, -2) + 'ž';
+  if (s.endsWith('c')) return s.slice(0, -1) + 'č';
+  const m = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž' };
+  const l = s.slice(-1);
+  return m[l] ? s.slice(0, -1) + m[l] : /[šžčļņķģj]$/.test(l) ? s : s + 'j';
+};
+
+};
+
+const NOUNS = {
+  as: [['as','i',0,0], ['a','u',0,0], ['am','iem',0,0], ['u','us',0,0], ['āje','ose',0,0]],
+  us: [['us','i',0,0], ['aus','u',0,0], ['um','iem',0,0], ['u','us',0,0], ['ūje','ose',0,0]],
+  is: [['is','i',0,1], ['a','u',1,1], ['im','em',0,1], ['i','us',0,1], ['īje','ose',0,1]],
+  a:  [['a','as',0,0], ['as','u',0,0], ['ai','ām',0,0], ['u','as',0,0], ['āje','ose',0,0]],
+  e:  [['e','es',0,0], ['es','u',0,1], ['ei','ēm',0,0], ['i','es',0,0], ['ēje','ose',0,0]]
+};
+const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Locative'];
+ const DEF_ADJ = [
+    ['asis', 'āji', 'ieji', 'āsas'],
+    ['ajo', 'āsas', 'ūju', 'ūju'],
+    ['ajam', 'ājai', 'iesiem', 'āsām'],
+    ['uju', 'uju', 'ūsus', 'āsas'],
+    ['ājaje', 'ājaje', 'osose', 'osose']
+  ];
+
+function pal(s) {
+  if (!s) return '';
+  if (s.endsWith('dz')) return s.slice(0, -2) + 'ž';
+  if (s.endsWith('c')) return s.slice(0, -1) + 'č';
+  const map = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž', c: 'č', r: 'ŗ'};
+  const last = s.slice(-1);
+  if (map[last]) return stem.slice(0, -1) + map[last];
+  if (/[šžčļņķģj]$/.test(last)) return s;
+  return s + 'j';
 }
 
+function openInflection(word, pos, pres = '', past = '') {
+  $('modal-title').textContent = `${word} (${pos})`;
+  let html = '';
+
+  if (pos === 'Noun') {
+    const nc = word.endsWith('as') ? 'as' : word.endsWith('is') ? 'is' : word.endsWith('a') ? 'a' : 'e';
+    const ns = word.endsWith(nc) ? word.slice(0, -nc.length) : word;
+    const nsp = pal(ns);
+    html = `<table><tr><th>Case</th><th>Singular</th><th>Plural</th></tr>` +
+      NOUNS[nc].map(([sg, pl, pSg, pPl], i) =>
+        `<tr><td>${CASES[i]}</td><td>${(pSg?nsp:ns)}<b>${sg}</b></td><td>${(pPl?nsp:ns)}<b>${pl}</b></td></tr>`
+      ).join('') + `</table>`;
+  }
+
+    else if (pos === 'Adjective') {
+    const base = word.replace(/(asis|āji|as|a|s)$/, '');
+    const buildAdj = (stem, isDef) => `<table><tr><th>Case</th><th>Masc. Sg</th><th>Fem. Sg</th><th>Masc. Pl</th><th>Fem. Pl</th></tr>` +
+      CASES.map((c, i) => {
+        const ends = isDef ? DEF_ADJ[i] : [NOUNS.as[i][0], NOUNS.a[i][0], NOUNS.as[i][1], NOUNS.a[i][1]];
+        return `<tr><td>${c}</td>` + ends.map(e => `<td>${stem}<b>${e}</b></td>`).join('') + `</tr>`;
+      }).join('') + `</table>`;
+
+    html = `<h4>Positive (Indefinite)</h4>` + buildAdj(base, false) +
+           `<h4>Positive (Definite)</h4>` + buildAdj(base, true) +
+           `<h4>Comparative (-esn-)</h4>` + buildAdj(base + 'esn', false) +
+           `<h4>Comparative (-esn-)</h4>` + buildAdj(base + 'esn', true) +
+           `<h4>Superlative (vis-...-esn-)</h4>` + buildAdj('vis' + base + 'esn', false);
+           `<h4>Superlative (vis-...-esn-)</h4>` + buildAdj('vis' + base + 'esn', true);
+  }
+
+
+  else if (pos === 'Verb') {
+    const isClass2 = /(īti|ēti)$/.test(word);
+    const vs = isClass2 ? word.replace(/(īti|ēti)$/, '') : /(āti|uoti)$/.test(word) ? word.replace(/(āti|uoti)$/, '') : word.slice(0, -2);
+    const infStem = word.slice(0, -2);
+    const presS = pres || vs, pastS = past || vs;
+    const presP = isClass2 ? pal(presS) : presS, pastP = isClass2 ? pal(pastS) : pastS;
+    const pv = isClass2 ? 'ē' : 'ā', tv = isClass2 ? 'i' : 'a';
+    const fs = /[szšž]$/.test(infStem) ? infStem.slice(0, -1) : infStem;
+    const impS = /[kg]$/.test(infStem) ? infStem.slice(0, -1) : infStem;
+
+    const PERSONS = [
+      ['As (1sg)', presP, 'u', pastP, 'u', 'su', 'tumu', '—'],
+      ['Tu (2sg)', presS, 'i', pastP, 'i', 'si', 'tumi', 'k!'],
+      ['Jis/Ji/Jie (3)', presS, tv, pastP, '', 's', 'tu', '—'],
+      ['Mes (1pl)', presS, tv+'me', pastP, 'me', 'sime', 'tume', 'kime!'],
+      ['Jūs (2pl)', presS, tv+'te', pastP, 'te', 'site', 'tute', 'kite!']
+    ];
+
+    html = `<table><tr><th>Person</th><th>Present</th><th>Past</th><th>Future</th><th>Conditional</th><th>Imperative</th></tr>` +
+      PERSONS.map(([p, prS, prE, paS, paE, fu, co, im]) => {
+        const prF = (prS + prE === 'esa') ? '<b>īra</b>' : `${prS}<b>${prE}</b>`;
+        return `<tr><td>${p}</td><td>${prF}</td><td>${paS}<b>${pv+paE}</b></td><td>${fs}<b>${fu}</b></td><td>${infStem}<b>${co}</b></td><td>${im==='—'?'—':impS+'<b>'+im+'</b>'}</td></tr>`;
+      }).join('') + `</table>`;
+
+    html += `<h4>Participles (Masc. / Fem.)</h4><table><tr><th>Tense</th><th>Active</th><th>Passive</th></tr>
+      <tr><td>Present</td><td>${presS}<b>${tv}ntas</b> / ${presS}<b>${tv}nta</b></td><td>${presS}<b>${tv}mas</b> / ${presS}<b>${tv}ma</b></td></tr>
+      <tr><td>Past</td><td>${pastS}<b>usas</b> / ${pastS}<b>usa</b></td><td>${infStem}<b>tas</b> / ${infStem}<b>ta</b></td></tr>
+      <tr><td>Future</td><td>${fs}<b>santas</b> / ${fs}<b>santa</b></td><td>${fs}<b>simas</b> / ${fs}<b>sima</b></td></tr>
+    </table>`;
+  }
+
+  else if (pos === 'Pronoun') {
+    const PRONS = {
+      as:  ['as', 'manas', 'man', 'mani', 'manī'],
+      tu:  ['tu', 'tavas', 'tav', 'tavi', 'tavī'],
+      jis: ['jis', 'ja', 'jam', 'ju', 'jāje'],
+      ji:  ['ji', 'jas', 'jai', 'ju', 'jāje'],
+      mes: ['mes', 'mūsu', 'mums', 'mūs', 'mūsos'],
+      jūs: ['jūs', 'jūsu', 'jums', 'jūs', 'jūsos'],
+      jie: ['jie', 'ju', 'jiem', 'jus', 'jūsos'],
+      jās: ['jās', 'ju', 'jām', 'jās', 'jāsos'],
+      šis: ['šis / ši', 'ša / šas', 'šam / šai', 'šu / šu', 'šāje'],
+      tas: ['tas / ta', 'ta / tas', 'tam / tai', 'tu / tu', 'tāje'],
+      kas: ['kas', 'ka', 'kam', 'ku', 'kāje']
+    };
+    const key = word.split('/')[0].trim(); // handles "jis / ji" or "šis / ši"
+    const forms = PRONS[key];
+    html = forms
+      ? `<table><tr><th>Case</th><th>Form</th></tr>` + CASES.map((c, i) => `<tr><td>${c}</td><td><b>${forms[i]}</b></td></tr>`).join('') + `</table>`
+      : `<p>No declension chart stored for <b>${word}</b>.</p>`;
+  }
+
+  $('modal-body').innerHTML = html;
+  $('modal').style.display = 'flex';
+};
 render();
 function toggleDark() {
   document.body.classList.toggle('dark');
