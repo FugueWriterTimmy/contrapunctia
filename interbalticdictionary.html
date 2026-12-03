@@ -351,7 +351,7 @@ function pal(s) {
   if (s.endsWith('c')) return s.slice(0, -1) + 'č';
   const map = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž', c: 'č', r: 'ŗ'};
   const last = s.slice(-1);
-  if (map[last]) return stem.slice(0, -1) + map[last];
+  if (map[last]) return s.slice(0, -1) + map[last];
   if (/[šžčļņķģj]$/.test(last)) return s;
   return s + 'j';
 }
