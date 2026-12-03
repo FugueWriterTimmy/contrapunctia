@@ -336,18 +336,19 @@ function render() {
 };
 
 const NOUNS = {
-  as: [['as','i',0,0], ['a','u',0,0], ['am','iem',0,0], ['u','us',0,0], ['āje','ose',0,0]],
-  us: [['us','i',0,0], ['aus','u',0,0], ['um','iem',0,0], ['u','us',0,0], ['ūje','ose',0,0]],
-  is: [['is','i',0,1], ['a','u',1,1], ['im','em',0,1], ['i','us',0,1], ['īje','ose',0,1]],
-  a:  [['a','as',0,0], ['as','u',0,0], ['ai','ām',0,0], ['u','as',0,0], ['āje','ose',0,0]],
-  e:  [['e','es',0,0], ['es','u',0,1], ['ei','ēm',0,0], ['i','es',0,0], ['ēje','ose',0,0]]
+  as: [['as','i',0,0], ['a','u',0,0], ['am','iem',0,0], ['u','us',0,0], ['u','iem',0,0], ['āje','ose',0,0]],
+  us: [['us','i',0,0], ['aus','u',0,0], ['um','iem',0,0], ['u','us',0,0], ['u','iem',0,0], ['ūje','ose',0,0]],
+  is: [['is','i',0,1], ['a','u',1,1], ['im','em',0,1], ['i','us',0,1], ['i','em',0,1], ['īje','ose',0,1]],
+  a:  [['a','as',0,0], ['as','u',0,0], ['ai','ām',0,0], ['u','as',0,0], ['u','ām',0,0], ['āje','ose',0,0]],
+  e:  [['e','es',0,0], ['es','u',0,1], ['ei','ēm',0,0], ['i','es',0,0], ['i','ēm',0,0], ['ēje','ose',0,0]]
 };
-const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Locative'];
+const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Instrumental', 'Locative'];
  const DEF_ADJ = [
     ['asis', 'āji', 'ieji', 'āsas'],
     ['ajo', 'āsas', 'ūju', 'ūju'],
     ['ajam', 'ājai', 'iesiem', 'āsām'],
     ['uju', 'uju', 'ūsus', 'āsas'],
+    ['uju', 'uju', 'iesiam', 'āsām'],
     ['ājaje', 'ājaje', 'osose', 'osose']
   ];
 
@@ -377,6 +378,7 @@ function showPartDecl(stem, label) {
     `<h4>${label} — Superlative (vis-...-esn-) (Indefinite)</h4>` + build('vis' + stem + 'esn', false) +
     `<h4>${label} — Superlative (vis-...-esn-) (Definite)</h4>` + build('vis' + stem + 'esn', true);
 }
+
 
 
 function openInflection(word, pos, pres = '', past = '') {
