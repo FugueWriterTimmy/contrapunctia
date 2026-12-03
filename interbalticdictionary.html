@@ -66,6 +66,8 @@ body.dark .cog, body.dark .count { color: #94a3b8; }
   <button onclick="addChar('ļ')">ļ</button>
   <button onclick="addChar('ķ')">ķ</button>
   <button onclick="addChar('ņ')">ņ</button>
+  <button onclick="addChar('ŗ')">ŗ</button>
+  <button onclick="addChar('ģ')">ģ</button>
 
 </div>
 
@@ -102,8 +104,12 @@ const WORDS = [
   { ib: "kaip", pos: "Particle", en: "how", lt: "kaip", lv: "kā" },
   { ib: "jā", pos: "Particle", en: "yes", lt: "taip", lv: "jā" },
   { ib: "ne", pos: "Particle", en: "no / not", lt: "ne", lv: "nē / ne" },
-  { ib: "un", pos: "Particle", en: "and", lt: "ir", lv: "un" },
+  { ib: "ur", pos: "Particle", en: "and", lt: "ir", lv: "un" },
   { ib: "uz", pos: "Particle", en: "to / onto, + ACC", lt: "už / į", lv: "uz" },
+  { ib: "is", pos: "Particle", en: "out of / from, + GEN", lt: "iš", lv: "no" },
+  { ib: "bet", pos: "Particle", en: "but", lt: "bet", lv: "bet" },
+
+
 
   // Nouns: People & Family
   { ib: "cilvēkas", pos: "Noun", en: "human / person (m.)", lt: "žmogus", lv: "cilvēks" },
@@ -164,7 +170,7 @@ const WORDS = [
   { ib: "būti, es- (3 īra), buj-", pos: "Verb", en: "to be", lt: "būti", lv: "būt" },
   { ib: "turēti", pos: "Verb", en: "to have", lt: "turėti", lv: "turēt" },
   { ib: "eiti, ej-, ej-", pos: "Verb", en: "to go", lt: "eiti", lv: "iet" },
-  { ib: "nākti, -, nāc-", pos: "Verb", en: "to come", lt: "ateiti", lv: "nākt" },
+  { ib: "nākti, -, nāc-", pos: "Verb", en: "to come (regional)", lt: "ateiti", lv: "nākt" },
   { ib: "darīti", pos: "Verb", en: "to do / make", lt: "daryti", lv: "darīt" },
   { ib: "dirbti", pos: "Verb", en: "to work", lt: "dirbti", lv: "strādāt" },
   { ib: "regēti", pos: "Verb", en: "to see", lt: "matyti / regėti", lv: "redzēt" },
@@ -183,6 +189,10 @@ const WORDS = [
   { ib: "rakšīti", pos: "Verb", en: "to write", lt: "rašyti", lv: "rakstīt" },
   { ib: "trenkti", pos: "Verb", en: "to beat/hit", lt: "trenkti", lv: "sist" },
   { ib: "grjauti, grjauj-, grjāv-", pos: "Verb", en: "to destroy/demolish", lt: "sunaikinti", lv: "iznīcināt" },
+  { ib: "išškirti, -, išškīr-", pos: "Verb", en: "to solve", lt: "išspręsti", lv: "atrisināt" },
+  { ib: "ateiti, atej-, atej-", pos: "Verb", en: "to come", lt: "ateiti", lv: "nākt" },
+  { ib: "gulēti", pos: "Verb", en: "to sleep", lt: "miegoti", lv: "gulēt" },
+
 
 
 
@@ -190,11 +200,11 @@ const WORDS = [
   // Adjectives & Numbers
   { ib: "geras", pos: "Adjective", en: "good", lt: "geras", lv: "labs" },
   { ib: "labas", pos: "Adjective", en: "good / well (greeting)", lt: "labas", lv: "labs" },
-  { ib: "sliktas", pos: "Adjective", en: "bad", lt: "blogas", lv: "slikts" },
+  { ib: "nelabas", pos: "Adjective", en: "bad", lt: "blogas", lv: "slikts" },
   { ib: "dielas", pos: "Adjective", en: "big / large", lt: "didelis", lv: "liels" },
   { ib: "mazas", pos: "Adjective", en: "small", lt: "mažas", lv: "mazs" },
   { ib: "jaunas", pos: "Adjective", en: "new / young", lt: "jaunas", lv: "jauns" },
-  { ib: "vecas", pos: "Adjective", en: "old", lt: "senas", lv: "vecs" },
+  { ib: "nejaunas", pos: "Adjective", en: "old", lt: "senas", lv: "vecs" },
   { ib: "viens", pos: "Number", en: "one", lt: "vienas", lv: "viens" },
   { ib: "du", pos: "Number", en: "two", lt: "du", lv: "divi" },
   { ib: "trīs", pos: "Number", en: "three", lt: "trys", lv: "trīs" },
