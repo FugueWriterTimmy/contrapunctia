@@ -363,8 +363,19 @@ function pal(s) {
 }
 
 function showPartDecl(stem, label) {
-  $('part-decl-out').innerHTML = `<h4>Declension: ${label}</h4><table><tr><th>Case</th><th>Masc. Sg</th><th>Fem. Sg</th><th>Masc. Pl</th><th>Fem. Pl</th></tr>` +
-    CASES.map((c, i) => `<tr><td>${c}</td><td>${stem}<b>${NOUNS.as[i][0]}</b></td><td>${stem}<b>${NOUNS.a[i][0]}</b></td><td>${stem}<b>${NOUNS.as[i][1]}</b></td><td>${stem}<b>${NOUNS.a[i][1]}</b></td></tr>`).join('') + `</table>`;
+  const build = (st, isDef) => `<table><tr><th>Case</th><th>Masc. Sg</th><th>Fem. Sg</th><th>Masc. Pl</th><th>Fem. Pl</th></tr>` +
+    CASES.map((c, i) => {
+      const ends = isDef ? DEF_ADJ[i] : [NOUNS.as[i][0], NOUNS.a[i][0], NOUNS.as[i][1], NOUNS.a[i][1]];
+      return `<tr><td>${c}</td>` + ends.map(e => `<td>${st}<b>${e}</b></td>`).join('') + `</tr>`;
+    }).join('') + `</table>`;
+
+  $('part-decl-out').innerHTML =
+    `<h4>${label} — Indefinite</h4>` + build(stem, false) +
+    `<h4>${label} — Definite</h4>` + build(stem, true) +
+    `<h4>${label} — Comparative (-esn-) (Indefinite)</h4>` + build(stem + 'esn', false) +
+    `<h4>${label} — Comparative (-esn-) (Definite)</h4>` + build(stem + 'esn', true) +
+    `<h4>${label} — Superlative (vis-...-esn-) (Indefinite)</h4>` + build('vis' + stem + 'esn', false) +
+    `<h4>${label} — Superlative (vis-...-esn-) (Definite)</h4>` + build('vis' + stem + 'esn', true);
 }
 
 
