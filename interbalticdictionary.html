@@ -48,7 +48,8 @@ body.dark .cog, body.dark .count { color: #94a3b8; }
     <option value="Adjective">Adjectives</option>
     <option value="Pronoun">Pronouns</option>
     <option value="Number">Numbers</option>
-    <option value="Particle">Adverbs / Particles</option>
+    <option value="Adverb">Adverbs</option>
+    <option value="Particle">Particles</option>
     <option value="Affix">Prefixes / Suffixes</option>
 
   </select>
@@ -139,6 +140,8 @@ const WORDS = [
   { ib: "vilkas", pos: "Noun", en: "wolf (m.)", lt: "vilkas", lv: "vilks" },
   { ib: "lietus", pos: "Noun", en: "rain (m.)", lt: "lietus", lv: "lietus" },
   { ib: "medus", pos: "Noun", en: "honey (m.)", lt: "medus", lv: "medus" },
+  { ib: "pele", pos: "Noun", en: "mouse (f.)", lt: "pelė", lv: "pele" },
+  { ib: "pelēda", pos: "Noun", en: "owl (f.)", lt: "pelėda", lv: "pūce" },
 
 
 
@@ -162,13 +165,14 @@ const WORDS = [
   { ib: "kalba", pos: "Noun", en: "language (f.)", lt: "kalba", lv: "valoda" },
   { ib: "žuvis", pos: "Noun", en: "fish (m.)", lt: "žuvis", lv: "zivs" },
   { ib: "laikas", pos: "Noun", en: "time (m.)", lt: "laikas", lv: "laiks" },
-
-
+  { ib: "žiema", pos: "Noun", en: "winter (f.)", lt: "žiema", lv: "ziema" },
+  { ib: "Kalēdas", pos: "Noun", en: "Christmas (m.)", lt: "Kalėdos", lv: "Ziemssvētki" },
+  { ib: "dāvana", pos: "Noun", en: "gift (f.)", lt: "dovana", lv: "dāvana" },
 
 
   // Verbs
   { ib: "būti, es- (3 īra), buj-", pos: "Verb", en: "to be", lt: "būti", lv: "būt" },
-  { ib: "turēti", pos: "Verb", en: "to have", lt: "turėti", lv: "turēt" },
+  { ib: "turēti", pos: "Verb", en: "to have, to have to", lt: "turėti", lv: "turēt, būt spiestam" },
   { ib: "eiti, ej-, ej-", pos: "Verb", en: "to go", lt: "eiti", lv: "iet" },
   { ib: "nākti, -, nāc-", pos: "Verb", en: "to come (regional)", lt: "ateiti", lv: "nākt" },
   { ib: "darīti", pos: "Verb", en: "to do / make", lt: "daryti", lv: "darīt" },
@@ -192,6 +196,8 @@ const WORDS = [
   { ib: "išškirti, -, išškīr-", pos: "Verb", en: "to solve", lt: "išspręsti", lv: "atrisināt" },
   { ib: "ateiti, atej-, atej-", pos: "Verb", en: "to come", lt: "ateiti", lv: "nākt" },
   { ib: "gulēti", pos: "Verb", en: "to sleep", lt: "miegoti", lv: "gulēt" },
+  { ib: "ēsti, ēd-, ēd-", pos: "Verb", en: "to eat", lt: "valgyti", lv: "ēst" },
+
 
 
 
@@ -208,6 +214,8 @@ const WORDS = [
   { ib: "viens", pos: "Number", en: "one", lt: "vienas", lv: "viens" },
   { ib: "du", pos: "Number", en: "two", lt: "du", lv: "divi" },
   { ib: "trīs", pos: "Number", en: "three", lt: "trys", lv: "trīs" },
+  { ib: "šidien", pos: "Adverb", en: "today", lt: "šiandien", lv: "šodien" },
+
 
   // Derivational Suffixes (Affixes)
   { ib: "-tājas / -tāja", pos: "Affix", en: "agent noun (-er, person who does; e.g. dirbtājas 'worker')", lt: "-tojas / -toja", lv: "-tājs / -tāja" },
