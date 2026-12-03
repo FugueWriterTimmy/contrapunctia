@@ -373,10 +373,10 @@ function showPartDecl(stem, label) {
   $('part-decl-out').innerHTML =
     `<h4>${label} — Indefinite</h4>` + build(stem, false) +
     `<h4>${label} — Definite</h4>` + build(stem, true) +
-    `<h4>${label} — Comparative (-esn-) (Indefinite)</h4>` + build(stem + 'esn', false) +
-    `<h4>${label} — Comparative (-esn-) (Definite)</h4>` + build(stem + 'esn', true) +
-    `<h4>${label} — Superlative (vis-...-esn-) (Indefinite)</h4>` + build('vis' + stem + 'esn', false) +
-    `<h4>${label} — Superlative (vis-...-esn-) (Definite)</h4>` + build('vis' + stem + 'esn', true);
+    `<h4>${label} — Comparative (Indefinite)</h4>` + build(stem + 'esn', false) +
+    `<h4>${label} — Comparative (Definite)</h4>` + build(stem + 'esn', true) +
+    `<h4>${label} — Superlative (Indefinite)</h4>` + build('vis' + stem + 'esn', false) +
+    `<h4>${label} — Superlative (Definite)</h4>` + build('vis' + stem + 'esn', true);
 }
 
 
@@ -405,10 +405,10 @@ function openInflection(word, pos, pres = '', past = '') {
 
     html = `<h4>Positive (Indefinite)</h4>` + buildAdj(base, false) +
            `<h4>Positive (Definite)</h4>` + buildAdj(base, true) +
-           `<h4>Comparative (-esn-) (Indefinite)</h4>` + buildAdj(base + 'esn', false) +
-           `<h4>Comparative (-esn-) (Definite)</h4>` + buildAdj(base + 'esn', true) +
-           `<h4>Superlative (vis-...-esn-) (Indefinite)</h4>` + buildAdj('vis' + base + 'esn', false) +
-           `<h4>Superlative (vis-...-esn-) (Definite)</h4>` + buildAdj('vis' + base + 'esn', true);
+           `<h4>Comparative (Indefinite)</h4>` + buildAdj(base + 'esn', false) +
+           `<h4>Comparative (Definite)</h4>` + buildAdj(base + 'esn', true) +
+           `<h4>Superlative (Indefinite)</h4>` + buildAdj('vis' + base + 'esn', false) +
+           `<h4>Superlative (Definite)</h4>` + buildAdj('vis' + base + 'esn', true);
   }
 
 
@@ -447,7 +447,7 @@ function openInflection(word, pos, pres = '', past = '') {
   }
 
   else if (pos === 'Pronoun') {
-    const PRONS = {      
+    const PRONS = {
       as:  ['as', 'manas', 'man', 'mani', 'mani', 'manī'],
       tu:  ['tu', 'tavas', 'tav', 'tavi', 'tavi', 'tavī'],
       jis: ['jis', 'ja', 'jam', 'ju', 'ju', 'jāje'],
