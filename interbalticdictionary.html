@@ -21,9 +21,21 @@
   .ib { font-weight: bold; color: #2b5876; font-size: 1.05rem; }
   .pos { font-size: 0.8rem; background: #eef3f7; color: #2b5876; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
   .cog { color: #555; font-size: 0.9rem; }
+  body.dark { background: #121619; color: #e2e8f0; }
+body.dark input, body.dark select { background: #1e252b; color: #f8fafc; border-color: #334155; }
+body.dark th { background: #1e293b; color: #7dd3fc; }
+body.dark td { border-color: #1e252b; }
+body.dark tr:hover, body.dark tr.clickable:hover { background: #1a2228; }
+body.dark h2, body.dark h4, body.dark b, body.dark .ib { color: #7dd3fc; }
+body.dark .pos, body.dark .badge, body.dark .irreg-box { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+body.dark .tabs button, body.dark .diacritics button, body.dark .btn-sm { background: #1e252b; color: #cbd5e1; border-color: #334155; }
+body.dark .tabs button.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+body.dark .cog, body.dark .count { color: #94a3b8; }
+
 </style>
 </head>
 <body>
+<button onclick="toggleDark()" style="float:right; padding:6px 12px; cursor:pointer; border-radius:6px; border:1px solid #ccc; font-weight:600;">🌓 Theme</button>
 
 <h2>Baltu Vārdīnas — Interbaltic Dictionary</h2>
 
@@ -240,6 +252,12 @@ function render() {
 }
 
 render();
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('ib-dark', document.body.classList.contains('dark') ? '1' : '');
+}
+if (localStorage.getItem('ib-dark')) document.body.classList.add('dark');
+
 </script>
 </body>
 </html>
