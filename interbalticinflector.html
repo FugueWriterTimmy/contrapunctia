@@ -133,7 +133,7 @@ function pal(stem) {
   if (!stem) return '';
   if (stem.endsWith('dz')) return stem.slice(0, -2) + 'ž';
   if (stem.endsWith('c')) return stem.slice(0, -1) + 'č';
-  const map = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž' };
+  const map = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž', c: 'č', r: 'ŗ'};
   const last = stem.slice(-1);
   if (map[last]) return stem.slice(0, -1) + map[last];
   if (/[šžčļņķģj]$/.test(last)) return stem;
