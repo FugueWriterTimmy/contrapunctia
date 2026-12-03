@@ -152,6 +152,11 @@ const WORDS = [
   { ib: "starp", pos: "Particle", en: "inter-, between + GEN/ACC", lt: "tarp", lv: "starp" },
   { ib: "api", pos: "Particle", en: "about, around + ACC", lt: "apie", lv: "ap" },
   { ib: "po", pos: "Particle", en: "after + INS", lt: "po", lv: "pēc" },
+  { ib: "ka", pos: "Particle", en: "that, in order to", lt: "kad", lv: "ka" },
+  { ib: "vissas", pos: "Adjective", en: "everything, all", lt: "viskas", lv: "viss" },
+  { ib: "kietas", pos: "Adjective", en: "heavy, hard", lt: "kietas, lengvas", lv: "ciets, grūts" },
+  { ib: "nekietas", pos: "Adjective", en: "light, easy", lt: "sunkus", lv: "smags, viegls" },
+
 
 
 
@@ -193,6 +198,7 @@ const WORDS = [
   { ib: "Dievas", pos: "Noun", en: "God (m.)", lt: "Dievas", lv: "Dievs" },
   { ib: "trikājis", pos: "Noun", en: "spider (m.)", lt: "voras", lv: "zirneklis" },
   { ib: "krave", pos: "Noun", en: "cow (f.)", lt: "kravė", lv: "govs" },
+  { ib: "galva", pos: "Noun", en: "head (f.)", lt: "galva", lv: "galva" },
 
 
 
@@ -222,13 +228,16 @@ const WORDS = [
   { ib: "kampas", pos: "Noun", en: "corner (m.)", lt: "kampas", lv: "stūris" },
   { ib: "gulīkla", pos: "Noun", en: "bed (f.)", lt: "lova", lv: "gulta" },
   { ib: "kalbelis", pos: "Noun", en: "dialect (m.)", lt: "tarmė", lv: "dialekts" },
+  { ib: "stalas", pos: "Noun", en: "table (m.)", lt: "stalas", lv: "galds" },
+  { ib: "krēslas", pos: "Noun", en: "chair (m.)", lt: "kėdė", lv: "krēsls" },
+
 
   // Verbs
   { ib: "būti", pos: "Verb", pres: "es", past: "buj", en: "to be", lt: "būti", lv: "būt" },
   { ib: "turēti", pos: "Verb", en: "to have, to have to", lt: "turėti", lv: "turēt, būt spiestam" },
   { ib: "eiti", pos: "Verb", pres: "ej", past: "ej", en: "to go", lt: "eiti", lv: "iet" },
   { ib: "nākti, -, nāc-", pos: "Verb", past: "nāc", en: "to come (regional)", lt: "ateiti", lv: "nākt" },
-  { ib: "darīti", pos: "Verb", en: "to do / make", lt: "daryti", lv: "darīt" },
+  { ib: "darīti", pos: "Verb", en: "to do, make, create", lt: "daryti", lv: "darīt" },
   { ib: "dirbti", pos: "Verb", en: "to work", lt: "dirbti", lv: "strādāt" },
   { ib: "regēti", pos: "Verb", en: "to see", lt: "matyti / regėti", lv: "redzēt" },
   { ib: "girdēti", pos: "Verb", en: "to hear", lt: "girdėti", lv: "dzirdēt" },
@@ -258,15 +267,17 @@ const WORDS = [
   { ib: "naudoti", pos: "Verb", pres: "naudoj", past: "naudoj", en: "to use, utilize", lt: "naudoti", lv: "lietot" },
   { ib: "padēti", pos: "Verb", pres: "paded", past: "padēj", en: "to help, aid", lt: "padėti", lv: "palīdzēt" },
   { ib: "gribēti", pos: "Verb", en: "to want", lt: "norėti", lv: "gribēt" },
+  { ib: "pārduoti", pos: "Verb", en: "to sell", lt: "parduoti", lv: "pārdot" },
+  { ib: "galvoti", pos: "Verb", pres: "galvoj", past: "galvoj", en: "to think", lt: "galvoti", lv: "domāt" },
 
 
   // Adjectives & Numbers
   { ib: "geras", pos: "Adjective", en: "good", lt: "geras", lv: "labs" },
-  { ib: "labas", pos: "Adjective", en: "good / well (greeting)", lt: "labas", lv: "labs" },
+  { ib: "labas", pos: "Adjective", en: "good, well (greeting)", lt: "labas", lv: "labs" },
   { ib: "nelabas", pos: "Adjective", en: "bad", lt: "blogas", lv: "slikts" },
-  { ib: "dielas", pos: "Adjective", en: "big / large", lt: "didelis", lv: "liels" },
+  { ib: "dielas", pos: "Adjective", en: "big, large", lt: "didelis", lv: "liels" },
   { ib: "mazas", pos: "Adjective", en: "small", lt: "mažas", lv: "mazs" },
-  { ib: "jaunas", pos: "Adjective", en: "new / young", lt: "jaunas", lv: "jauns" },
+  { ib: "jaunas", pos: "Adjective", en: "new, young", lt: "jaunas", lv: "jauns" },
   { ib: "nejaunas", pos: "Adjective", en: "old", lt: "senas", lv: "vecs" },
   { ib: "viens", pos: "Number", en: "one", lt: "vienas", lv: "viens" },
   { ib: "du", pos: "Number", en: "two", lt: "du", lv: "divi" },
