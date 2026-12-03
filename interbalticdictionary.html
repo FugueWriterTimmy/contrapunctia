@@ -177,7 +177,7 @@ const WORDS = [
   { ib: "pele", pos: "Noun", en: "mouse (f.)", lt: "pelė", lv: "pele" },
   { ib: "pelēda", pos: "Noun", en: "owl (f.)", lt: "pelėda", lv: "pūce" },
   { ib: "žvaigzne", pos: "Noun", en: "star (f.)", lt: "žvaigždė", lv: "zvaigzne" },
-
+  { ib: "Dievas", pos: "Noun", en: "God (m.)", lt: "Dievas", lv: "Dievs" },
 
 
 
@@ -380,10 +380,10 @@ function openInflection(word, pos, pres = '', past = '') {
 
     html = `<h4>Positive (Indefinite)</h4>` + buildAdj(base, false) +
            `<h4>Positive (Definite)</h4>` + buildAdj(base, true) +
-           `<h4>Comparative (-esn-)</h4>` + buildAdj(base + 'esn', false) +
-           `<h4>Comparative (-esn-)</h4>` + buildAdj(base + 'esn', true) +
-           `<h4>Superlative (vis-...-esn-)</h4>` + buildAdj('vis' + base + 'esn', false);
-           `<h4>Superlative (vis-...-esn-)</h4>` + buildAdj('vis' + base + 'esn', true);
+           `<h4>Comparative (-esn-) (Indefinite)</h4>` + buildAdj(base + 'esn', false) +
+           `<h4>Comparative (-esn-) (Definite)</h4>` + buildAdj(base + 'esn', true) +
+           `<h4>Superlative (vis-...-esn-) (Indefinite)</h4>` + buildAdj('vis' + base + 'esn', false);
+           `<h4>Superlative (vis-...-esn-) (Definite)</h4>` + buildAdj('vis' + base + 'esn', true);
   }
 
 
