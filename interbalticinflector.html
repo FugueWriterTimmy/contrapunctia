@@ -50,6 +50,7 @@ body.dark .cog, body.dark .count { color: #94a3b8; }
     <input id="n-in" oninput="run()" placeholder="Noun (e.g. vīras, brālis, medis, zeme)">
     <select id="n-cls" onchange="run()">
       <option value="as">Masc (-as)</option>
+      <option value="us">Masc (-us)</option>
       <option value="is">Masc/Fem (-is)</option>
       <option value="a">Fem (-a)</option>
       <option value="e">Fem (-e)</option>
@@ -141,6 +142,7 @@ function pal(stem) {
 
 const NOUNS = {
   as: [['as','i',0,0], ['a','u',0,0], ['am','iem',0,0], ['u','us',0,0], ['āje','ose',0,0]],
+  us: [['us','i',0,0], ['aus','u',0,0], ['um','iem',0,0], ['u','us',0,0], ['ūje','ose',0,0]],
   is: [['is','i',0,1], ['a','u',1,1], ['im','em',0,1], ['i','us',0,1], ['īje','ose',0,1]],
   a:  [['a','as',0,0], ['as','u',0,0], ['ai','ām',0,0], ['u','as',0,0], ['āje','ose',0,0]],
   e:  [['e','es',0,0], ['es','u',0,1], ['ei','ēm',0,0], ['i','es',0,0], ['ēje','ose',0,0]]
@@ -184,6 +186,7 @@ function run() {
   // 1. Nouns (Auto-Detect Class from Ending)
   const nw = $('n-in').value.trim().toLowerCase();
   if (nw.endsWith('as')) $('n-cls').value = 'as';
+  else if (nw.endsWith('us')) $('n-cls').value = 'us';
   else if (nw.endsWith('is')) $('n-cls').value = 'is';
   else if (nw.endsWith('a')) $('n-cls').value = 'a';
   else if (nw.endsWith('e')) $('n-cls').value = 'e';
