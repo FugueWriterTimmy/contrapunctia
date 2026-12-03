@@ -447,18 +447,18 @@ function openInflection(word, pos, pres = '', past = '') {
   }
 
   else if (pos === 'Pronoun') {
-    const PRONS = {
-      as:  ['as', 'manas', 'man', 'mani', 'manī'],
-      tu:  ['tu', 'tavas', 'tav', 'tavi', 'tavī'],
-      jis: ['jis', 'ja', 'jam', 'ju', 'jāje'],
-      ji:  ['ji', 'jas', 'jai', 'ju', 'jāje'],
-      mes: ['mes', 'mūsu', 'mums', 'mūs', 'mūsos'],
-      jūs: ['jūs', 'jūsu', 'jums', 'jūs', 'jūsos'],
-      jie: ['jie', 'ju', 'jiem', 'jus', 'jūsos'],
-      jās: ['jās', 'ju', 'jām', 'jās', 'jāsos'],
-      šis: ['šis / ši', 'ša / šas', 'šam / šai', 'šu / šu', 'šāje'],
-      tas: ['tas / ta', 'ta / tas', 'tam / tai', 'tu / tu', 'tāje'],
-      kas: ['kas', 'ka', 'kam', 'ku', 'kāje']
+    const PRONS = {      
+      as:  ['as', 'manas', 'man', 'mani', 'mani', 'manī'],
+      tu:  ['tu', 'tavas', 'tav', 'tavi', 'tavi', 'tavī'],
+      jis: ['jis', 'ja', 'jam', 'ju', 'ju', 'jāje'],
+      ji:  ['ji', 'jas', 'jai', 'ju', 'ju', 'jāje'],
+      mes: ['mes', 'mūsu', 'mums', 'mūs', 'mums', 'mūsos'],
+      jūs: ['jūs', 'jūsu', 'jums', 'jūs', 'jums', 'jūsos'],
+      jie: ['jie', 'ju', 'jiem', 'jus', 'jiem', 'jūsos'],
+      jās: ['jās', 'ju', 'jām', 'jās', 'jām', 'jāsos'],
+      šis: ['šis / ši', 'ša / šas', 'šam / šai', 'šu', 'šu', 'šāje'],
+      tas: ['tas / ta', 'ta / tas', 'tam / tai', 'tu', 'tu', 'tāje'],
+      kas: ['kas', 'ka', 'kam', 'ku', 'ku', 'kāje']
     };
     const key = word.split('/')[0].trim(); // handles "jis / ji" or "šis / ši"
     const forms = PRONS[key];
