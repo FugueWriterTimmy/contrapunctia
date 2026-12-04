@@ -39,26 +39,145 @@ body.dark #modal-body tr:hover { background: #263038 !important; }
 body.dark #modal-box button { background: #1e293b !important; color: #e2e8f0 !important; border: 1px solid #334155 !important; }
 .inflect-btn {
   margin-left: 8px;
-  padding: 2px 8px;
+  padding: 3px 11px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #2b5876;
-  background: #eef3f7;
-  border: 1px solid #cbd5e1;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+  border: none;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  box-shadow: 0 2px 5px rgba(43, 88, 118, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
   vertical-align: middle;
 }
-.inflect-btn:hover { background: #2b5876; color: #fff; border-color: #2b5876; }
-body.dark .inflect-btn { background: #1e293b; color: #7dd3fc; border-color: #334155; }
-body.dark .inflect-btn:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+.inflect-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(43, 88, 118, 0.35);
+  filter: brightness(1.1);
+}
+.inflect-btn:active {
+  transform: translateY(0);
+}
+body.dark .inflect-btn {
+  background: linear-gradient(135deg, #0284c7 0%, #3b82f6 100%);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+}
+body.dark .inflect-btn:hover {
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.45);
+}
+/* --- LAYOUT & SIDEBAR SCRATCHPAD --- */
+body { max-width: 1120px; } /* Widened from 800px to fit the sidebar */
 
+/* --- SLIDE-OUT SIDEBAR DRAWER --- */
+#pad-toggle {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #2b5876;
+  color: #fff;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: -2px 2px 8px rgba(0,0,0,0.15);
+  z-index: 998;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.5px;
+}
+#pad-toggle:hover { background: #1e3f56; }
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -320px; /* Hidden off-screen by default */
+  width: 300px;
+  height: 100vh;
+  background: #f8fafc;
+  border-left: 1px solid #cbd5e1;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  box-shadow: -4px 0 15px rgba(0,0,0,0.12);
+  transition: right 0.25s ease;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar.open { right: 0; } /* Slides in when open */
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.sidebar-header h3 { margin: 0; color: #2b5876; font-size: 1.05rem; }
+.close-pad {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+}
+
+.pad-chars { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.pad-chars button {
+  padding: 3px 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.pad-chars button:hover { background: #e2e8f0; }
+
+#scratchpad {
+  width: 100%;
+  flex: 1;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  resize: none;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+.pad-actions { display: flex; gap: 8px; }
+.pad-actions button {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #2b5876;
+  background: #2b5876;
+  color: #fff;
+}
+.pad-actions button.clear-btn { background: transparent; color: #2b5876; }
+
+/* Dark Mode support */
+body.dark #pad-toggle { background: #0284c7; }
+body.dark .sidebar { background: #1e252b; border-color: #334155; }
+body.dark .sidebar-header h3 { color: #7dd3fc; }
+body.dark .close-pad { color: #94a3b8; }
+body.dark .pad-chars button { background: #121619; color: #e2e8f0; border-color: #334155; }
+body.dark #scratchpad { background: #121619; color: #f8fafc; border-color: #334155; }
+body.dark .pad-actions button { background: #0284c7; border-color: #0284c7; }
+body.dark .pad-actions button.clear-btn { background: transparent; color: #7dd3fc; border-color: #334155; }
 </style>
 </head>
 <body>
 <button onclick="toggleDark()" style="float:right; padding:6px 12px; cursor:pointer; border-radius:6px; border:1px solid #ccc; font-weight:600;">🌓 Theme</button>
-
 <h2 style="display:flex; align-items:center; gap:12px;">
   <img src="interbaltic_flag.png" alt="Interbaltic Flag" style="height:28px; border-radius:4px; border:1px solid #cbd5e1;">
   <span>Baltu Vārdīnas — Interbaltic Dictionary</span>
@@ -120,6 +239,67 @@ body.dark .inflect-btn:hover { background: #0284c7; color: #fff; border-color: #
     <div id="modal-body"></div>
   </div>
 </div>
+</div>
+<body>
+  <div class="page-layout">
+    
+
+    <!-- RIGHT: SENTENCE SCRATCHPAD SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Sentence Scratchpad</h3>
+      
+      <!-- Customize these buttons to match your conlang's diacritics -->
+      <div class="pad-chars">
+        <button type="button" onclick="insertPadChar('á')">á</button>
+        <button type="button" onclick="insertPadChar('é')">é</button>
+        <button type="button" onclick="insertPadChar('í')">í</button>
+        <button type="button" onclick="insertPadChar('ó')">ó</button>
+        <button type="button" onclick="insertPadChar('ú')">ú</button>
+        <button type="button" onclick="insertPadChar('š')">š</button>
+        <button type="button" onclick="insertPadChar('ž')">ž</button>
+      </div>
+
+      <textarea id="scratchpad" placeholder="Draft sentences or paste inflected words here..."></textarea>
+      
+      <div class="pad-actions">
+        <button type="button" id="copy-pad-btn" onclick="copyPad()">Copy</button>
+        <button type="button" class="clear-btn" onclick="clearPad()">Clear</button>
+      </div>
+    </aside>
+
+  </div>
+<!-- Floating Tab Button on Right Edge -->
+<button type="button" id="pad-toggle" onclick="togglePad()">✎ Scratchpad</button>
+
+<!-- Hidden Slide-Out Drawer -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3>Sentence Scratchpad</h3>
+    <button type="button" class="close-pad" onclick="togglePad()">&times;</button>
+  </div>
+  <div class="pad-chars">
+    <button type="button" onclick="insertPadChar('ā')">ā</button>
+    <button type="button" onclick="insertPadChar('ē')">ē</button>
+    <button type="button" onclick="insertPadChar('ī')">ī</button>
+    <button type="button" onclick="insertPadChar('ū')">ū</button>
+    <button type="button" onclick="insertPadChar('č')">č</button>
+    <button type="button" onclick="insertPadChar('š')">š</button>
+    <button type="button" onclick="insertPadChar('ž')">ž</button>
+    <button type="button" onclick="insertPadChar('ļ')">ļ</button>
+    <button type="button" onclick="insertPadChar('ķ')">ķ</button>
+    <button type="button" onclick="insertPadChar('ņ')">ņ</button>
+    <button type="button" onclick="insertPadChar('ŗ')">ŗ</button>
+    <button type="button" onclick="insertPadChar('ģ')">ģ</button>
+  </div>
+
+
+  <textarea id="scratchpad" placeholder="Draft sentences here..."></textarea>
+
+  <div class="pad-actions">
+    <button type="button" id="copy-pad-btn" onclick="copyPad()">Copy</button>
+    <button type="button" class="clear-btn" onclick="clearPad()">Clear</button>
+  </div>
+</aside>
 
 
 <script>
@@ -268,6 +448,8 @@ const WORDS = [
   { ib: "kaklas", pos: "Noun", en: "neck (m.)", lt: "kaklas", lv: "kakls" },
   { ib: "nāsas", pos: "Noun", en: "nose (m.)", lt: "nosis", lv: "deguns" },
   { ib: "sāpimas", pos: "Noun", en: "pain (m.)", lt: "skausmas", lv: "sāpes" },
+  { ib: "ezeras", pos: "Noun", en: "lake (m.)", lt: "ežeras", lv: "ezers" },
+  { ib: "upe", pos: "Noun", en: "river (f.)", lt: "upė", lv: "upe" },
 
   // Verbs
   { ib: "būti", pos: "Verb", pres: "es", past: "buj", en: "to be", lt: "būti", lv: "būt" },
@@ -348,7 +530,6 @@ const WORDS = [
   { ib: "sāpinti", pos: "Verb", en: "to hurt, injure (tr.)", lt: "sužeisti", lv: "ievainot" },
   { ib: "kelti", pos: "Verb", past: "kēl", en: "to lift", lt: "kelti", lv: "celt" },
   { ib: "kristi", pos: "Verb", pres: "krint", past: "krit", en: "to fall", lt: "kristi", lv: "krist" },
-
 
 
   // Adjectives & Numbers
@@ -573,6 +754,39 @@ function toggleDark() {
   localStorage.setItem('ib-dark', document.body.classList.contains('dark') ? '1' : '');
 }
 if (localStorage.getItem('ib-dark')) document.body.classList.add('dark');
+
+  const sidebar = document.getElementById('sidebar');
+  const pad = document.getElementById('scratchpad');
+
+  function togglePad() {
+    sidebar.classList.toggle('open');
+  }
+
+  pad.value = localStorage.getItem('conlang_scratchpad') || '';
+  pad.addEventListener('input', () => localStorage.setItem('conlang_scratchpad', pad.value));
+
+  function insertPadChar(char) {
+    const start = pad.selectionStart;
+    const end = pad.selectionEnd;
+    pad.value = pad.value.substring(0, start) + char + pad.value.substring(end);
+    pad.selectionStart = pad.selectionEnd = start + char.length;
+    pad.focus();
+    localStorage.setItem('conlang_scratchpad', pad.value);
+  }
+
+  function copyPad() {
+    navigator.clipboard.writeText(pad.value);
+    const btn = document.getElementById('copy-pad-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }
+
+  function clearPad() {
+    pad.value = '';
+    localStorage.removeItem('conlang_scratchpad');
+    pad.focus();
+  }
+
 
 </script>
 </body>
