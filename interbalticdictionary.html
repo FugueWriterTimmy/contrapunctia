@@ -218,7 +218,7 @@ const WORDS = [
 
 
   // Nouns: Everyday
-  { ib: "namas", pos: "Noun", en: "house / home (m.)", lt: "namas", lv: "nams" },
+  { ib: "namas", pos: "Noun", en: "house, home (m.)", lt: "namas", lv: "nams" },
   { ib: "duona", pos: "Noun", en: "bread (f.)", lt: "duona", lv: "maize" },
   { ib: "graudas", pos: "Noun", en: "grain (f.)", lt: "grūdas", lv: "grauds" },
   { ib: "pienas", pos: "Noun", en: "milk (m.)", lt: "pienas", lv: "piens" },
@@ -226,7 +226,7 @@ const WORDS = [
   { ib: "diena", pos: "Noun", en: "day (f.)", lt: "diena", lv: "diena" },
   { ib: "naktis", pos: "Noun", en: "night (f.)", lt: "naktis", lv: "nakts" },
   { ib: "rītas", pos: "Noun", en: "morning (m.)", lt: "rytas", lv: "rīts" },
-  { ib: "vārdas", pos: "Noun", en: "word / name (m.)", lt: "vardas", lv: "vārds" },
+  { ib: "vārdas", pos: "Noun", en: "word, name (m.)", lt: "vardas", lv: "vārds" },
   { ib: "mākīkla", pos: "Noun", en: "school (f.)", lt: "mokykla", lv: "skola" },
   { ib: "skola", pos: "Noun", en: "school (f.)", lt: "mokykla", lv: "skola" },
   { ib: "šunis", pos: "Noun", en: "dog (m.)", lt: "šuo", lv: "suns" },
@@ -259,6 +259,15 @@ const WORDS = [
   { ib: "telefonas", pos: "Noun", en: "phone, telephone (m.)", lt: "telefonas", lv: "telefons, tālruns" },
   { ib: "laivas", pos: "Noun", en: "ship, boat", lt: "laivas, valtis", lv: "kuģis, laiva" },
   { ib: "pieštājas", pos: "Noun", en: "(visual) artist (m.)", lt: "menininkas", lv: "mākslinieks" },
+  { ib: "kavija", pos: "Noun", en: "coffee (f.)", lt: "kava", lv: "kafija" },
+  { ib: "rīkas", pos: "Noun", en: "tool, instrument (m.)", lt: "įrankis", lv: "rīks" },
+  { ib: "darītājas", pos: "Noun", en: "maker, creator (m.)", lt: "gamintojas", lv: "radītājs" },
+  { ib: "lākis", pos: "Noun", en: "bear (m.)", lt: "lokys", lv: "lācis" },
+  { ib: "klausimas", pos: "Noun", en: "question (m.)", lt: "klausimas", lv: "jautājums" },
+  { ib: "papiris", pos: "Noun", en: "paper (m.)", lt: "popieris", lv: "papīrs" },
+  { ib: "kaklas", pos: "Noun", en: "neck (m.)", lt: "kaklas", lv: "kakls" },
+  { ib: "nāsas", pos: "Noun", en: "nose (m.)", lt: "nosis", lv: "deguns" },
+  { ib: "sāpimas", pos: "Noun", en: "pain (m.)", lt: "skausmas", lv: "sāpes" },
 
   // Verbs
   { ib: "būti", pos: "Verb", pres: "es", past: "buj", en: "to be", lt: "būti", lv: "būt" },
@@ -274,7 +283,6 @@ const WORDS = [
   { ib: "mīlēti", pos: "Verb", en: "to love", lt: "mylėti", lv: "mīlēt" },
   { ib: "gerti", pos: "Verb", past: "gēr", en: "to drink", lt: "gerti", lv: "dzert" },
   { ib: "duoti", pos: "Verb", pres: "duod", past: "dav", en: "to give", lt: "duoti", lv: "dot" },
-  { ib: "dainuoti", pos: "Verb", en: "to sing", lt: "dainuoti", lv: "dziedāt" },
   { ib: "gīvoti", pos: "Verb", pres: "gīv", past: "gīv",  en: "to live", lt: "gyventi", lv: "dzīvot" },
   { ib: "gauti", pos: "Verb", pres: "gauj", past: "gav", en: "to catch, receive, get, obtain", lt: "gauti", lv: "noķert" },
   { ib: "lankīti", pos: "Verb", en: "to bend, to conjugate", lt: "lankyti", lv: "locīt" },
@@ -297,7 +305,7 @@ const WORDS = [
   { ib: "gribēti", pos: "Verb", en: "to want", lt: "norėti", lv: "gribēt" },
   { ib: "pārduoti", pos: "Verb", en: "to sell", lt: "parduoti", lv: "pārdot" },
   { ib: "galvoti", pos: "Verb", pres: "galvoj", past: "galvoj", en: "to think", lt: "galvoti", lv: "domāt" },
-  { ib: "spausti", pos: "Verb", pres: "spaud", past: "spaud", en: "to press, click", lt: "spausti", lv: "nospiest" },
+  { ib: "spausti", pos: "Verb", pres: "spaud", past: "spaud", en: "to press, click, squeeze", lt: "spausti", lv: "nospiest" },
   { ib: "baigti", pos: "Verb", en: "to finish, complete", lt: "baigti", lv: "beigt" },
   { ib: "mazgāti", pos: "Verb", en: "to wash", lt: "mazgoti", lv: "mazgāt" },
   { ib: "nesti", pos: "Verb", en: "to carry", lt: "nesti", lv: "nest" },
@@ -332,6 +340,15 @@ const WORDS = [
   { ib: "plaukti", pos: "Verb", en: "to swim, float, sail", lt: "plaukti", lv: "plaukt" },
   { ib: "piešti", pos: "Verb", en: "to draw, sketch", lt: "piešti", lv: "zīmēt" },
   { ib: "žīmēti", pos: "Verb", en: "to mark, sign", lt: "žymėti", lv: "zīmēt" },
+  { ib: "giedāti", pos: "Verb", en: "to sing", lt: "dainuoti", lv: "dziedāt" },
+  { ib: "mirti", pos: "Verb", pres: "mirst", en: "to die", lt: "mirti", lv: "mirt" },
+  { ib: "mirinti", pos: "Verb", en: "to kill (lit. 'to cause to die')", lt: "nužudyti", lv: "nogalināt" },
+  { ib: "laizīti", pos: "Verb", en: "to lick", lt: "laižyti", lv: "laizīt" },
+  { ib: "sāpēti", pos: "Verb", en: "to hurt (intr.)", lt: "skaudėti, sopėti", lv: "sāpēt" },
+  { ib: "sāpinti", pos: "Verb", en: "to hurt, injure (tr.)", lt: "sužeisti", lv: "ievainot" },
+  { ib: "kelti", pos: "Verb", past: "kēl", en: "to lift", lt: "kelti", lv: "celt" },
+  { ib: "kristi", pos: "Verb", pres: "krint", past: "krit", en: "to fall", lt: "kristi", lv: "krist" },
+
 
 
   // Adjectives & Numbers
