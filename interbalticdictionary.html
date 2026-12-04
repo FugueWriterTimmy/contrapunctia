@@ -148,6 +148,7 @@ const WORDS = [
   { ib: "jai", pos: "Particle", en: "if", lt: "jei", lv: "ja" },
   { ib: "ant", pos: "Particle", en: "in front of, before + GEN/ACC", lt: "anta", lv: "uz" },
   { ib: "su", pos: "Particle", en: "with + INS", lt: "su", lv: "ar" },
+  { ib: "in-", pos: "Affix", en: "into", lt: "į", lv: "iekšā" },
   { ib: "bez", pos: "Particle", en: "without + GEN", lt: "be", lv: "bez" },
   { ib: "dēļ", pos: "Particle", en: "for + GEN", lt: "dėl", lv: "dēļ" },
   { ib: "prie", pos: "Particle", en: "near, at, by + GEN", lt: "prie", lv: "pie" },
@@ -163,6 +164,7 @@ const WORDS = [
   { ib: "šia", pos: "Particle", en: "here", lt: "čia", lv: "šeit" },
   { ib: "tik", pos: "Particle", en: "just, simply", lt: "tiesiog", lv: "tikko" },
   { ib: "kitas", pos: "Adjective", en: "other", lt: "kitas", lv: "cits" },
+  { ib: "arba", pos: "Particle", en: "or", lt: "arba", lv: "vai" },
 
 
 
@@ -208,7 +210,9 @@ const WORDS = [
   { ib: "galva", pos: "Noun", en: "head (f.)", lt: "galva", lv: "galva" },
   { ib: "sniegas", pos: "Noun", en: "snow (m.)", lt: "sniegas", lv: "sniegs" },
   { ib: "kraujas", pos: "Noun", en: "blood (m.)", lt: "kraujas", lv: "asins" },
-
+  { ib: "skalas", pos: "Adjective", en: "loud", lt: "garsus", lv: "skaļš" },
+  { ib: "klusas", pos: "Adjective", en: "quiet", lt: "tylus", lv: "kluss" },
+  { ib: "bullis", pos: "Noun", en: "bull (m.)", lt: "bullius", lv: "bullis" },
 
 
   // Nouns: Everyday
@@ -262,7 +266,7 @@ const WORDS = [
   { ib: "duoti", pos: "Verb", pres: "duod", past: "dav", en: "to give", lt: "duoti", lv: "dot" },
   { ib: "dainuoti", pos: "Verb", en: "to sing", lt: "dainuoti", lv: "dziedāt" },
   { ib: "gīvoti", pos: "Verb", en: "to live", lt: "gyventi", lv: "dzīvot" },
-  { ib: "gabti", pos: "Verb", en: "to catch", lt: "gauti", lv: "noķert" },
+  { ib: "gauti", pos: "Verb", pres: "gauj", past: "gav", en: "to catch, receive, get, obtain", lt: "gauti", lv: "noķert" },
   { ib: "lankīti", pos: "Verb", en: "to bend, to conjugate", lt: "lankyti", lv: "locīt" },
   { ib: "mākīti", pos: "Verb", en: "to teach", lt: "mokyti", lv: "mācīt" },
   { ib: "šaukti", pos: "Verb", en: "to call", lt: "skambinti", lv: "saukt" },
@@ -297,6 +301,8 @@ const WORDS = [
   { ib: "sieti", pos: "Verb", pres: "siej", past: "siej", en: "to bind", lt: "sieti", lv: "siet" },
   { ib: "liesti", pos: "Verb", pres: "let", past: "liet", en: "to touch", lt: "liesti", lv: "pieskarties" },
   { ib: "sēdēti", pos: "Verb", en: "to sit", lt: "sėdėti", lv: "sēdēt" },
+  { ib: "ieškāti", pos: "Verb", en: "to search, look for", lt: "ieškoti", lv: "meklēt" },
+  { ib: "isrinkti", pos: "Verb", pres: "isrenk", en: "to choose, pick, select", lt: "išrinkti", lv: "izvēlēties" },
 
 
   // Adjectives & Numbers
@@ -378,15 +384,6 @@ function render() {
     </tr>`;
   }).join('');
 
-  function pal(s) {
-  if (!s) return '';
-  if (s.endsWith('dz')) return s.slice(0, -2) + 'ž';
-  if (s.endsWith('c')) return s.slice(0, -1) + 'č';
-  const m = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž' };
-  const l = s.slice(-1);
-  return m[l] ? s.slice(0, -1) + m[l] : /[šžčļņķģj]$/.test(l) ? s : s + 'j';
-};
-
 };
 
 const NOUNS = {
@@ -409,13 +406,13 @@ const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Instrumental',
 function pal(s) {
   if (!s) return '';
   if (s.endsWith('dz')) return s.slice(0, -2) + 'ž';
-  if (s.endsWith('c')) return s.slice(0, -1) + 'č';
-  const map = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž', c: 'č', r: 'ŗ'};
-  const last = s.slice(-1);
-  if (map[last]) return s.slice(0, -1) + map[last];
-  if (/[šžčļņķģj]$/.test(last)) return s;
-  return s + 'j';
+  const m = { t: 'š', d: 'ž', l: 'ļ', n: 'ņ', k: 'ķ', g: 'ģ', s: 'š', z: 'ž', c: 'č', r: 'ŗ' };
+  let i = s.length;
+  while (i > 0 && m[s[i - 1]]) i--;
+  if (i < s.length) return s.slice(0, i) + [...s.slice(i)].map(c => m[c]).join('');
+  return /[šžčļņķģj]$/.test(s) ? s : s + 'j';
 }
+
 
 function showPartDecl(stem, label) {
   const build = (st, isDef) => `<table><tr><th>Case</th><th>Masc. Sg</th><th>Fem. Sg</th><th>Masc. Pl</th><th>Fem. Pl</th></tr>` +
