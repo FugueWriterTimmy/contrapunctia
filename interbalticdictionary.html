@@ -253,6 +253,8 @@ const WORDS = [
   { ib: "duris", pos: "Noun", en: "door (f.)", lt: "durys", lv: "durvis" },
   { ib: "karas", pos: "Noun", en: "war (m.)", lt: "karas", lv: "karš" },
   { ib: "siena", pos: "Noun", en: "wall (f.)", lt: "siena", lv: "siena" },
+  { ib: "pirstas", pos: "Noun", en: "finger (m.)", lt: "pirštas", lv: "pirksts" },
+  { ib: "telefonas", pos: "Noun", en: "phone, telephone (m.)", lt: "telefonas", lv: "telefons, tālruns" },
 
   // Verbs
   { ib: "būti", pos: "Verb", pres: "es", past: "buj", en: "to be", lt: "būti", lv: "būt" },
@@ -313,6 +315,8 @@ const WORDS = [
   { ib: "skaišuoti", pos: "Verb", en: "to count", lt: "skaičiuoti", lv: "skaitīt" },
   { ib: "vesti", pos: "Verb", pres: "ved", past: "ved", en: "to lead", lt: "vesti", lv: "vadīt" },
   { ib: "investi", pos: "Verb", pres: "inved", past: "inved", en: "to enter, write in, lead in", lt: "įvesti", lv: "ievadīt" },
+  { ib: "jungti", pos: "Verb", en: "to connect, join, attach, link", lt: "jungti", lv: "vienot" },
+  { ib: "veizēti", pos: "Verb", en: "to look at, watch, spectate", lt: "žiūrėti", lv: "skatīties" },
 
 
   // Adjectives & Numbers
@@ -474,7 +478,7 @@ function openInflection(word, pos, pres = '', past = '') {
 
 
   else if (pos === 'Verb') {
-    const isClass2 = /(īti|ēti)$/.test(word);
+    const isClass2 = /(īti|ēti)$/.test(word) && !/^(pa)?dēti$/.test(word);
     const vs = isClass2 ? word.replace(/(īti|ēti)$/, '') : /(āti|uoti)$/.test(word) ? word.replace(/(āti|uoti)$/, '') : word.slice(0, -2);
     const infStem = word.slice(0, -2);
     const presS = pres || vs, pastS = past || vs;
