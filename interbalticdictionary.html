@@ -325,7 +325,7 @@
   <textarea id="scratchpad" placeholder="Draft sentences here..."></textarea>
 
   <div class="pad-actions">
-    <button type="button" id="copy-pad-btn" onclick="copyPad()">Copy</button>
+<button onclick="copyScratchpad()">Copy</button>
     <button type="button" class="clear-btn" onclick="clearPad()">Clear</button>
   </div>
 </aside>
@@ -802,20 +802,37 @@ if (localStorage.getItem('ib-dark')) document.body.classList.add('dark');
     pad.focus();
     localStorage.setItem('conlang_scratchpad', pad.value);
   }
+async function copyPad(btn) {
+  const pad = document.getElementById('scratchpad');
+  if (!pad) return;
 
-  function copyPad() {
-    navigator.clipboard.writeText(pad.value);
-    const btn = document.getElementById('copy-pad-btn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy', 1500);
+  pad.select();
+  pad.setSelectionRange(0, 99999);
+
+  try {
+    await navigator.clipboard.writeText(pad.value);
+  } catch (err) {
+    // Fallback when Clipboard API is blocked by permissions policy
+    document.execCommand('copy');
   }
 
-  function clearPad() {
-    pad.value = '';
-    localStorage.removeItem('conlang_scratchpad');
-    pad.focus();
+  // Briefly show "Copied!" feedback
+  const copyBtn = btn || document.querySelector('.pad-actions button:not(.clear-btn)');
+  if (copyBtn) {
+    const originalText = copyBtn.textContent;
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => copyBtn.textContent = originalText, 1500);
   }
+}
 
+const copyScratchpad = copyPad;
+function clearPad() {
+  const pad = document.getElementById('scratchpad');
+  if (!pad) return;
+  pad.value = '';
+  localStorage.removeItem('conlang_scratchpad');
+  pad.focus();
+}
 
   const picker = document.getElementById('theme-picker');
 
