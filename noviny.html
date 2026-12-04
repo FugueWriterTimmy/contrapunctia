@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficialna Gazeta & Noviny | Kontrapunktija</title>
+    <style>
+        :root {
+            --primary-color: #4484ce;    
+            --accent-color: #00565b;     
+            --bg-color: #f4f6f9;         
+            --card-bg: #ffffff;          
+            --text-main: #222222;
+            --text-muted: #666666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: #12243e;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- NEWS FEED CONTAINER --- */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* --- INDIVIDUAL NEWS CARDS --- */
+        .news-post {
+            background: var(--card-bg);
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .tag {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        /* Special tag color for Royal Decrees / Executive Orders */
+        .tag.decree {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .news-post h2 {
+            margin: 0.25rem 0 0.75rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .news-post p {
+            margin: 0 0 1rem;
+        }
+
+        .news-post p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Oficialna Gazeta</h1>
+        <p>Noviny, Proglašenja, i Obvěščanja Kontrapunktije</p>
+    </header>
+
+    <main class="container">
+
+        <article class="news-post">
+            <div class="news-meta">
+                <span class="tag decree">Obvěščanje</span>
+                <span>4-o sněžnja, 2026</span>
+                <span>• Jezykovy Odděl</span>
+            </div>
+            <h2>Početok Međubaltičskogo Projekta</h2>
+            <p>Rabota nad vladofinansovanym međubaltičskim projektom se počela. Slovnik i gramatika budut izpuščene v travnju 2027-ogo goda.</p>
+            <p>Tak kak projekt je sejčasno v rannjem stupnju razvitja, prědloženja i pomočniky sut privitami!</p>
+        </article>
+
+
+        <article class="news-post">
+            <div class="news-meta">
+                <span class="tag">Obče noviny</span>
+                <span>13-o listopada, 2025</span>
+                <span>• Obče</span>
+            </div>
+            <h2>Osnovanje Kontrapunktije</h2>
+            <p>Kraj Kontrapunktija je osnovany!</p>
+        </article>
+
+    </main>
+
+    <footer>
+        &copy; 2026 Vlada Kontrapunktije
+    </footer>
+
+</body>
+</html>
