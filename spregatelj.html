@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Interslavic Dual-Aspect Conjugator</title>
+<title>Interslavic Conjugator</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 1200px; margin: 20px auto; padding: 0 15px; background: #f8f9fa; color: #222; }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
@@ -21,24 +21,40 @@
   td { padding: 4px 3px; border-bottom: 1px dashed #f0f0f0; }
   td.p { color: #666; white-space: nowrap; }
   .sep { border-left: 2px solid #e2e8f0; padding-left: 6px; }
+    .toggle-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 0.9em; font-weight: 600; color: #2b547e; cursor: pointer; margin: 0; }
+  .toggle-bar input { margin: 0; cursor: pointer; }
+  .hidden { display: none; }
+
 </style>
 </head>
-<body>
-<h2>Interslavic Dual-Aspect Conjugator</h2>
 <div class="controls">
+  <label class="toggle-bar">
+    <input type="checkbox" id="toggleIt" onchange="toggleIterative()"> Include Iterative Aspect
+  </label>
+
   <div class="box">
     <h4>Imperfective Aspect</h4>
-    <label>Infinitive (-ti)<input id="impInf" value="dělati" placeholder="e.g. dělati, pekti, prositi"></label>
+    <label>Infinitive (-ti)<input id="impInf" placeholder="e.g. dělati, pekti, prositi"></label>
     <label>Conjugation Class<select id="impCls"><option value="1" selected>Type 1 (-a- / -e-)</option><option value="2">Type 2 (-i-)</option></select></label>
     <label>Irreg. Present Root (opt.)<input id="impPres" placeholder="Uses -e- & -u"></label>
   </div>
+
   <div class="box">
     <h4>Perfective Aspect</h4>
-    <label>Infinitive (-ti)<input id="pfInf" value="sdělati" placeholder="e.g. sdělati, ispekti, poprositi"></label>
+    <label>Infinitive (-ti)<input id="pfInf" placeholder="e.g. sdělati, izpekti, poprositi"></label>
     <label>Conjugation Class<select id="pfCls"><option value="1" selected>Type 1 (-a- / -e-)</option><option value="2">Type 2 (-i-)</option></select></label>
     <label>Irreg. Present Root (opt.)<input id="pfPres" placeholder="Uses -e- & -u"></label>
   </div>
-  <button onclick="run()">Conjugate Both Aspects</button>
+
+  <!-- Added id="itBox" and class="hidden" (remove "hidden" if you want it visible on page load) -->
+  <div class="box hidden" id="itBox">
+    <h4>Iterative Aspect</h4>
+    <label>Infinitive (-ti)<input id="itInf" placeholder="e.g. dodělyvati, izpekati"></label>
+    <label>Conjugation Class<select id="itCls"><option value="1" selected>Type 1 (-a- / -e-)</option><option value="2">Type 2 (-i-)</option></select></label>
+    <label>Irreg. Present Root (opt.)<input id="itPres" placeholder="Uses -e- & -u"></label>
+  </div>
+  
+  <button onclick="run()">Conjugate</button>
 </div>
 <div id="out" class="grid"></div>
 
@@ -146,32 +162,73 @@ function buildAspect(inf, cls, customPres, isPf) {
 
 
 function run() {
-  const imp = buildAspect(document.getElementById('impInf').value.trim(), document.getElementById('impCls').value, document.getElementById('impPres').value, false);
-  const pf = buildAspect(document.getElementById('pfInf').value.trim(), document.getElementById('pfCls').value, document.getElementById('pfPres').value, true);
-  if (!imp || !pf) return;
+  const aspects = [
+    {
+      label: 'Imperfective',
+      short: 'Impf.',
+      data: buildAspect(document.getElementById('impInf').value.trim(), document.getElementById('impCls').value, document.getElementById('impPres').value, false)
+    },
+    {
+      label: 'Perfective',
+      short: 'Perf.',
+      data: buildAspect(document.getElementById('pfInf').value.trim(), document.getElementById('pfCls').value, document.getElementById('pfPres').value, true)
+    },
+    {
+      label: 'Iterative',
+      short: 'Iter.',
+      data: buildAspect(document.getElementById('itInf').value.trim(), document.getElementById('itCls').value, document.getElementById('itPres').value, false)
+    }
+  ].filter(a => a.data !== null); // Only keep aspects that were actually filled out
 
-  const simpleHTML = Object.keys(imp.simple).map(t => `
+  // If all boxes are empty, clear the output without throwing an error
+  if (aspects.length === 0) {
+    document.getElementById('out').innerHTML = '';
+    return;
+  }
+
+  const simpleKeys = Object.keys(aspects[0].data.simple);
+  const simpleHTML = simpleKeys.map(t => `
     <div class="card"><h3>${t}</h3><table>
-      <tr><th>Person</th><th>Imperfective</th><th>Perfective</th></tr>
-      ${P.map((p, i) => `<tr><td class="p">${p}</td><td><b>${imp.simple[t][i]}</b></td><td><b>${pf.simple[t][i]}</b></td></tr>`).join('')}
+      <tr><th>Person</th>${aspects.map(a => `<th>${a.label}</th>`).join('')}</tr>
+      ${P.map((p, i) => `<tr>
+        <td class="p">${p}</td>
+        ${aspects.map(a => `<td><b>${a.data.simple[t][i]}</b></td>`).join('')}
+      </tr>`).join('')}
     </table></div>`).join('');
 
-  const genderedHTML = Object.keys(imp.gendered).map(t => `
+  const genderedKeys = Object.keys(aspects[0].data.gendered);
+  const genderedHTML = genderedKeys.map(t => `
     <div class="card wide"><h3>${t}</h3><table>
       <tr>
         <th>Person</th>
-        <th class="sep">Impf. Masc.</th><th>Impf. Fem.</th><th>Impf. Neut.</th>
-        <th class="sep">Perf. Masc.</th><th>Perf. Fem.</th><th>Perf. Neut.</th>
+        ${aspects.map(a => `<th class="sep">${a.short} Masc.</th><th>${a.short} Fem.</th><th>${a.short} Neut.</th>`).join('')}
       </tr>
       ${P.map((p, i) => `<tr>
         <td class="p">${p}</td>
-        <td class="sep"><b>${imp.gendered[t][0][i]}</b></td><td><b>${imp.gendered[t][1][i]}</b></td><td><b>${imp.gendered[t][2][i]}</b></td>
-        <td class="sep"><b>${pf.gendered[t][0][i]}</b></td><td><b>${pf.gendered[t][1][i]}</b></td><td><b>${pf.gendered[t][2][i]}</b></td>
+        ${aspects.map(a => `
+          <td class="sep"><b>${a.data.gendered[t][0][i]}</b></td>
+          <td><b>${a.data.gendered[t][1][i]}</b></td>
+          <td><b>${a.data.gendered[t][2][i]}</b></td>
+        `).join('')}
       </tr>`).join('')}
     </table></div>`).join('');
 
   document.getElementById('out').innerHTML = simpleHTML + genderedHTML;
 }
+function toggleIterative() {
+  const isChecked = document.getElementById('toggleIt').checked;
+  const itBox = document.getElementById('itBox');
+  
+  itBox.classList.toggle('hidden', !isChecked);
+
+  if (!isChecked) {
+    document.getElementById('itInf').value = '';
+    document.getElementById('itPres').value = '';
+    // Optional: re-run immediately to remove iterative columns from existing results
+    if (document.getElementById('out').innerHTML !== '') run(); 
+  }
+}
+
 run();
 </script>
 </body>
